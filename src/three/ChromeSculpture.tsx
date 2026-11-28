@@ -16,8 +16,6 @@ export function ChromeSculpture({
 }: ChromeSculptureProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -26,8 +24,6 @@ export function ChromeSculpture({
     // Detect capabilities
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = window.matchMedia('(max-width: 700px)').matches;
-    setPrefersReducedMotion(reduced);
-    setIsMobile(small);
 
     // Quality presets
     const qualityPresets = {
