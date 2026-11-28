@@ -134,8 +134,6 @@ function ChromeScene() {
     innerRing.rotation.set(0.45, 0.9, 0.2);
     scene.add(innerRing);
 
-    const lightA = new THREE.AreaLight ? null : null;
-    void lightA;
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     const onPointer = (event: PointerEvent) => {
