@@ -192,32 +192,14 @@
     },
     {
       "path": "src/App.tsx",
-      "accessCount": 16.28072902522826,
-      "lastAccessed": 1796042426012,
-      "type": "file"
-    },
-    {
-      "path": "src/three/InterludeScene.tsx",
-      "accessCount": 6.769731480768004,
-      "lastAccessed": 1795870858525,
-      "type": "file"
-    },
-    {
-      "path": "src/three/ContactOrbit.tsx",
-      "accessCount": 7.7322584450389344,
-      "lastAccessed": 1795870819826,
-      "type": "file"
-    },
-    {
-      "path": "src/components/ProjectDetail.tsx",
-      "accessCount": 1.9446782389084887,
-      "lastAccessed": 1795870539876,
+      "accessCount": 18.745355925300103,
+      "lastAccessed": 1796046591671,
       "type": "file"
     },
     {
       "path": "src/styles.css",
-      "accessCount": 25.18618603625994,
-      "lastAccessed": 1796042382546,
+      "accessCount": 26.355846959320584,
+      "lastAccessed": 1796046558749,
       "type": "file"
     },
     {
@@ -284,12 +266,6 @@
       "path": "ASSETS.md",
       "accessCount": 3.7451872030860134,
       "lastAccessed": 1795953347252,
-      "type": "file"
-    },
-    {
-      "path": "index.html",
-      "accessCount": 1,
-      "lastAccessed": 1795951545277,
       "type": "file"
     },
     {
@@ -402,8 +378,8 @@
     },
     {
       "path": "src/data/watchConfig.ts",
-      "accessCount": 4.949396276683617,
-      "lastAccessed": 1796042931595,
+      "accessCount": 5.813414251063521,
+      "lastAccessed": 1796046404181,
       "type": "file"
     },
     {
@@ -482,6 +458,30 @@
       "path": "src/components/Hero.tsx",
       "accessCount": 5.953623830164996,
       "lastAccessed": 1796043934005,
+      "type": "file"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-30-kronos-smartwatch-webpage-implementation.md",
+      "accessCount": 1,
+      "lastAccessed": 1796046389245,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/Selector.tsx",
+      "accessCount": 2.9977421410344935,
+      "lastAccessed": 1796046705598,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/Card.tsx",
+      "accessCount": 1.996555213180375,
+      "lastAccessed": 1796046894874,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Timepiece.tsx",
+      "accessCount": 8.986202411641251,
+      "lastAccessed": 1796047014466,
       "type": "file"
     }
   ],
