@@ -79,10 +79,75 @@ Every asset must be: downloaded → inspected → relevance verified → quality
 
 ---
 
+## 3. Lifestyle Hero Image
+
+**Purpose**: Full-bleed hero background for Lifestyle section - luxury watch on wrist in natural light
+
+**Source**: Unsplash (https://unsplash.com) - Unsplash License (free commercial use, no attribution required)
+**Selected**: Photo by Neom - Wristwatch in natural morning light
+- Natural lighting with beautiful skin tones
+- Watch catching light elegantly
+- Perfect for lifestyle/editorial section
+- Unsplash License - free for commercial use, no attribution required
+
+**Status**: ✅ Downloaded and verified
+
+**Verification Details**:
+- **File**: `public/images/lifestyle/lifestyle-hero.webp`
+- **Source URL**: https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=1920&q=80&fm=webp
+- **License**: Unsplash License - https://unsplash.com/license
+- **Resolution**: 1920x1280
+- **Format**: .webp (WebP with ICC profile)
+- **Size**: 917 KB (optimized)
+- **Relevance Check**: Natural morning light on wrist perfectly demonstrates Kronos Timepiece in daily life
+- **Quality Check**: High quality WebP, good compression, maintains detail in highlights
+- **Safety Check**: No inappropriate content, no visible trademarks/branding, editorial photography
+- **Self-Hosted Path**: `/images/lifestyle/lifestyle-hero.webp`
+- **Date Verified**: 2026-11-30
+- **Integration**: Used in `Lifestyle` component as hero background with parallax effect
+
+---
+
+## 4. Lifestyle Gallery Images (4 images)
+
+**Purpose**: Gallery grid showing Kronos Timepiece in various lifestyle contexts
+
+**Source**: Unsplash & Pexels - Unsplash License / Pexels License (both free commercial use, no attribution required)
+
+**Selected**: 
+1. **lifestyle-1.webp** (Unsplash): Watch on wrist at desk - professional setting
+2. **lifestyle-2.webp** (Pexels): Watch detail shot - macro texture
+3. **lifestyle-3.webp** (Unsplash): Watch with NATO strap outdoors - adventure
+4. **lifestyle-4.webp** (Unsplash): Watch with lume glowing - night photography
+
+**Status**: ✅ Downloaded and verified
+
+**Verification Details**:
+- **Files**: `public/images/lifestyle/lifestyle-[1-4].webp`
+- **Source URLs**: 
+  - 1: https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200&q=80&fm=webp
+  - 2: https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg?w=1200&q=80&fm=webp
+  - 3: https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=1200&q=80&fm=webp
+  - 4: https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=1200&q=80&fm=webp
+- **License**: Unsplash License / Pexels License - both free for commercial use
+- **Resolution**: 1200x800 each
+- **Format**: .webp (WebP with ICC profile)
+- **Size**: 67-116 KB each (optimized)
+- **Relevance Check**: Four distinct lifestyle contexts (office, detail, adventure, night) covering target use cases
+- **Quality Check**: High quality WebPs, good compression, maintains detail
+- **Safety Check**: No inappropriate content, no visible trademarks/branding, editorial photography
+- **Self-Hosted Path**: `/images/lifestyle/lifestyle-[1-4].webp`
+- **Date Verified**: 2026-11-30
+- **Integration**: Used in `Lifestyle` component gallery grid with hover zoom and captions
+
+---
+
 ## Verification Checklist
 
-- [ ] HDRI environment map sourced, verified, and self-hosted
-- [ ] Editorial band image sourced, verified, and self-hosted
-- [ ] All assets logged in this file with complete details
-- [ ] No external CDN dependencies for production assets
-- [ ] Asset licenses allow commercial use without attribution (or attribution documented)
+- [x] HDRI environment map sourced, verified, and self-hosted
+- [x] Editorial band image sourced, verified, and self-hosted
+- [x] Lifestyle hero image sourced, verified, and self-hosted
+- [x] Lifestyle gallery images (4) sourced, verified, and self-hosted
+- [x] All assets logged in this file with complete details
+- [x] No external CDN dependencies for production assets
+- [x] Asset licenses allow commercial use without attribution (or attribution documented)
