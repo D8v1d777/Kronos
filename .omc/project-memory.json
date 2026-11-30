@@ -192,20 +192,14 @@
     },
     {
       "path": "src/App.tsx",
-      "accessCount": 20.568689181885034,
-      "lastAccessed": 1796047770487,
+      "accessCount": 25.49927471378026,
+      "lastAccessed": 1796048177475,
       "type": "file"
     },
     {
       "path": "src/styles.css",
-      "accessCount": 29.10810776003251,
-      "lastAccessed": 1796047732153,
-      "type": "file"
-    },
-    {
-      "path": "src/three/ChromeSculpture.tsx",
-      "accessCount": 6.021136418443172,
-      "lastAccessed": 1795952799642,
+      "accessCount": 30.03103646489387,
+      "lastAccessed": 1796048062631,
       "type": "file"
     },
     {
@@ -482,6 +476,12 @@
       "path": "src/components/Engineering.tsx",
       "accessCount": 2.9980321218809207,
       "lastAccessed": 1796047846379,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Craft.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796048005282,
       "type": "file"
     }
   ],
