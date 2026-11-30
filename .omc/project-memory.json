@@ -192,14 +192,14 @@
     },
     {
       "path": "src/App.tsx",
-      "accessCount": 25.49927471378026,
-      "lastAccessed": 1796048177475,
+      "accessCount": 27.455058371930857,
+      "lastAccessed": 1796048393391,
       "type": "file"
     },
     {
       "path": "src/styles.css",
-      "accessCount": 30.03103646489387,
-      "lastAccessed": 1796048062631,
+      "accessCount": 30.956660938568273,
+      "lastAccessed": 1796048371722,
       "type": "file"
     },
     {
@@ -236,12 +236,6 @@
       "path": "src/animations/scrollChoreography.ts",
       "accessCount": 2.5103360176320475,
       "lastAccessed": 1795952887181,
-      "type": "file"
-    },
-    {
-      "path": "src/animations/entranceSequence.ts",
-      "accessCount": 2.5156123286977263,
-      "lastAccessed": 1795952872697,
       "type": "file"
     },
     {
@@ -482,6 +476,12 @@
       "path": "src/components/Craft.tsx",
       "accessCount": 1,
       "lastAccessed": 1796048005282,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Lifestyle.tsx",
+      "accessCount": 1.9991436562107197,
+      "lastAccessed": 1796048433988,
       "type": "file"
     }
   ],
