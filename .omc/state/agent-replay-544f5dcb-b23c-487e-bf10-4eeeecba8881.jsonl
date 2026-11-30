@@ -1,0 +1,7 @@
+{"t":0,"agent":"a192d31","agent_type":"claude","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a192d31","agent_type":"claude","event":"agent_stop","success":true,"duration_ms":215924}
+{"t":0,"agent":"a3b65a2","agent_type":"claude","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a3b65a2","agent_type":"claude","event":"agent_stop","success":true,"duration_ms":297978}
+{"t":0,"agent":"a342513","agent_type":"claude","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a7ec23c","agent_type":"claude","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a3aed5f","agent_type":"untracked-native-fork","event":"agent_stop","success":true,"synthetic":true,"telemetry_status":"unmatched_stop","reason":"SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."}

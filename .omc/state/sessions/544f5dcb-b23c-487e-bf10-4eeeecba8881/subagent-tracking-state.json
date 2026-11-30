@@ -1,0 +1,57 @@
+{
+  "agents": [
+    {
+      "agent_id": "a192d318a3fad655f",
+      "agent_type": "claude",
+      "started_at": "2026-11-30T11:59:43.425Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-11-30T12:03:19.349Z",
+      "duration_ms": 215924
+    },
+    {
+      "agent_id": "a3b65a25a0dd1154b",
+      "agent_type": "claude",
+      "started_at": "2026-11-30T12:05:08.725Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-11-30T12:10:06.703Z",
+      "duration_ms": 297978
+    },
+    {
+      "agent_id": "a3425130d575bc9dd",
+      "agent_type": "claude",
+      "started_at": "2026-11-30T12:12:16.191Z",
+      "parent_mode": "none",
+      "status": "failed",
+      "completed_at": "2026-11-30T12:37:09.329Z",
+      "duration_ms": 1493138,
+      "output_summary": "Marked as stale during unmatched stop reconciliation - exceeded timeout"
+    },
+    {
+      "agent_id": "a7ec23ca2ab27b4f9",
+      "agent_type": "claude",
+      "started_at": "2026-11-30T12:15:22.623Z",
+      "parent_mode": "none",
+      "status": "failed",
+      "completed_at": "2026-11-30T12:37:09.329Z",
+      "duration_ms": 1306706,
+      "output_summary": "Marked as stale during unmatched stop reconciliation - exceeded timeout"
+    },
+    {
+      "agent_id": "a3aed5fc621bdc236",
+      "agent_type": "untracked-native-fork",
+      "started_at": "2026-11-30T12:37:09.329Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-11-30T12:37:09.329Z",
+      "synthetic": true,
+      "telemetry_status": "unmatched_stop",
+      "telemetry_note": "SubagentStop arrived without a matching SubagentStart; native Agent/Task start telemetry was not observed."
+    }
+  ],
+  "total_spawned": 4,
+  "total_completed": 3,
+  "total_failed": 2,
+  "last_updated": "2026-11-30T12:37:09.670Z"
+}

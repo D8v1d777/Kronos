@@ -3,16 +3,18 @@
   "jobId": "657e5efd-3508-4e39-a6aa-bc0e8d8fc3de",
   "sessionId": "63d33f4b-41b7-4c2b-90c2-b24cd500ddaa",
   "scopeKey": "1ce89dafd64857ae0212c36450a39b2e0db8976acac9921ad2d5ea2f793ade58",
-  "revision": 1,
+  "revision": 8,
   "createdAt": "2026-11-29T12:19:31.522Z",
-  "updatedAt": "2026-11-29T12:19:31.573Z",
+  "updatedAt": "2026-11-30T12:37:13.758Z",
   "producerGraceExpiresAt": "2026-11-29T12:20:01.528Z",
   "bestEffortDeadlineAt": "2026-11-29T12:20:54.528Z",
   "producers": {
     "core": {
-      "state": "prepared",
+      "state": "no-op",
       "intentKey": "323d78e78398e9b934c0c61b56c932b6f519a5e6534380ef15707c33b0042c01",
-      "payloadDigest": "323d78e78398e9b934c0c61b56c932b6f519a5e6534380ef15707c33b0042c01"
+      "payloadDigest": "323d78e78398e9b934c0c61b56c932b6f519a5e6534380ef15707c33b0042c01",
+      "sealedAt": "2026-11-30T12:37:13.758Z",
+      "sealedBy": "recovery"
     },
     "wiki": {
       "state": "no-op",
@@ -24,7 +26,7 @@
     "foreground-cleanup": {
       "class": "required",
       "phase": "deferred-required",
-      "status": "pending",
+      "status": "expired",
       "attempts": 0,
       "idempotencyKey": "06d52e83a2289a7d3ebb6e1ddd350fc2d8695174f6fddc5063b68146fb8cdb4a",
       "payload": {
@@ -42,7 +44,8 @@
         "initialTeamNames": [],
         "openClawRouting": {}
       },
-      "budgetMs": 9000
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-deadline-expired"
     },
     "wiki-capture": {
       "class": "required",
@@ -71,7 +74,7 @@
     "team-cleanup": {
       "class": "required",
       "phase": "deferred-required",
-      "status": "pending",
+      "status": "expired",
       "attempts": 0,
       "idempotencyKey": "b0053a8d8f9e29489b68ecad1dd408f131a8cf8419450890018dbd8620466ab0",
       "payload": {
@@ -87,14 +90,20 @@
           "reason": "other"
         },
         "initialTeamNames": [],
-        "openClawRouting": {}
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
       },
-      "budgetMs": 9000
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
     },
     "python-cleanup": {
       "class": "required",
       "phase": "deferred-required",
-      "status": "pending",
+      "status": "expired",
       "attempts": 0,
       "idempotencyKey": "674cc83f06781ce22a60be43296be1cf140ed45bf8d7e66e6a5b2a37d5a9b751",
       "payload": {
@@ -110,14 +119,20 @@
           "reason": "other"
         },
         "initialTeamNames": [],
-        "openClawRouting": {}
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
       },
-      "budgetMs": 9000
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
     },
     "reply-cleanup": {
       "class": "required",
       "phase": "deferred-required",
-      "status": "pending",
+      "status": "expired",
       "attempts": 0,
       "idempotencyKey": "0f8391d5d55cfaa33dfebc25c5cb390773989fcc8e4cab522a4445e7c67fe7ec",
       "payload": {
@@ -133,14 +148,20 @@
           "reason": "other"
         },
         "initialTeamNames": [],
-        "openClawRouting": {}
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
       },
-      "budgetMs": 9000
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
     },
     "callback": {
       "class": "best-effort",
       "phase": "deferred-best-effort",
-      "status": "pending",
+      "status": "expired",
       "attempts": 0,
       "idempotencyKey": "7dcfbd8d79c93bf0ee99139fa245ee51bcea2832d95b80dd1bd79491f06238f6",
       "payload": {
@@ -156,14 +177,20 @@
           "reason": "other"
         },
         "initialTeamNames": [],
-        "openClawRouting": {}
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
       },
-      "budgetMs": 2000
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
     },
     "notification": {
       "class": "best-effort",
       "phase": "deferred-best-effort",
-      "status": "pending",
+      "status": "expired",
       "attempts": 0,
       "idempotencyKey": "610abf2830b4c7340b481f18716e5cbdacaa930301b8019fa39b8c8fb56e431f",
       "payload": {
@@ -179,14 +206,20 @@
           "reason": "other"
         },
         "initialTeamNames": [],
-        "openClawRouting": {}
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
       },
-      "budgetMs": 2000
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
     },
     "openclaw": {
       "class": "best-effort",
       "phase": "deferred-best-effort",
-      "status": "pending",
+      "status": "expired",
       "attempts": 0,
       "idempotencyKey": "7d3303c325d6cbf9fa4d61279ba12c463a7effe9837fc86e5fd1a46fdea628e8",
       "payload": {
@@ -202,14 +235,20 @@
           "reason": "other"
         },
         "initialTeamNames": [],
-        "openClawRouting": {}
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
       },
-      "budgetMs": 2000
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
     },
     "spawn-next": {
       "class": "best-effort",
       "phase": "deferred-best-effort",
-      "status": "pending",
+      "status": "expired",
       "attempts": 0,
       "idempotencyKey": "a5f7aba3609c7b41a32d439c12c296eaa2ed4e47676d4d42c30d0e6a21b4e90b",
       "payload": {
@@ -225,11 +264,27 @@
           "reason": "other"
         },
         "initialTeamNames": [],
-        "openClawRouting": {}
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
       },
-      "budgetMs": 2000
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
     }
   },
   "owner": null,
-  "phase": "collecting"
+  "phase": "complete",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-11-30T12:37:13.632Z",
+    "ownerNonce": "cef7dcde-790f-4b4d-84e2-cf846959f002"
+  },
+  "completion": {
+    "completedAt": "2026-11-30T12:37:13.758Z",
+    "terminalDigest": "9d50d85cceff4e749bd3c1334706be4f032e11a14de6470833f262a6e6e223a8",
+    "terminalRevision": 8
+  }
 }
