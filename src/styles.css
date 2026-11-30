@@ -738,6 +738,115 @@ img { max-width: 100%; height: auto; display: block; }
   }
 }
 
+/* === Engineering === */
+.engineering {
+  position: relative;
+  background: var(--bg);
+}
+
+.engineering-header {
+  max-width: var(--container-max);
+  margin: 0 auto var(--space-xl);
+  padding: 0 var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--space-md);
+}
+
+.engineering-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 100px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  margin: 0;
+  color: var(--obsidian-100);
+}
+
+.engineering-title em {
+  font-style: normal;
+  color: var(--champagne-300);
+}
+
+.engineering-pinned {
+  position: sticky;
+  top: var(--header-h);
+  height: 100vh;
+  max-width: 720px;
+  margin: 0 auto var(--space-xl);
+}
+
+.engineering-canvas {
+  width: 100%;
+  height: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.engineering-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.engineering-content {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.engineering-systems {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.engineering-callout {
+  position: relative;
+}
+
+.engineering-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 0.6vw, 11px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--obsidian-500);
+}
+
+@media (max-width: 1024px) {
+  .engineering-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+  .engineering-pinned {
+    position: relative;
+    height: auto;
+    max-width: 100%;
+  }
+  .engineering-canvas {
+    max-width: 100%;
+    aspect-ratio: 1;
+    max-height: 60vh;
+  }
+  .engineering-systems {
+    grid-template-columns: 1fr;
+  }
+  .engineering-legend {
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+}
+
 /* === Manifesto === */
 .manifesto {
   border-top: 1px solid var(--line);

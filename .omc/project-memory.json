@@ -192,14 +192,14 @@
     },
     {
       "path": "src/App.tsx",
-      "accessCount": 18.745355925300103,
-      "lastAccessed": 1796046591671,
+      "accessCount": 20.568689181885034,
+      "lastAccessed": 1796047770487,
       "type": "file"
     },
     {
       "path": "src/styles.css",
-      "accessCount": 26.355846959320584,
-      "lastAccessed": 1796046558749,
+      "accessCount": 29.10810776003251,
+      "lastAccessed": 1796047732153,
       "type": "file"
     },
     {
@@ -218,12 +218,6 @@
       "path": "src/three/shaders/environmentMap.ts",
       "accessCount": 3.728009032844837,
       "lastAccessed": 1796040999734,
-      "type": "file"
-    },
-    {
-      "path": "src/main.tsx",
-      "accessCount": 3.0248793487828123,
-      "lastAccessed": 1795952140127,
       "type": "file"
     },
     {
@@ -348,8 +342,8 @@
     },
     {
       "path": "src/data/copy.ts",
-      "accessCount": 2.9687894782778863,
-      "lastAccessed": 1796042273407,
+      "accessCount": 3.848196886913506,
+      "lastAccessed": 1796047442366,
       "type": "file"
     },
     {
@@ -378,8 +372,8 @@
     },
     {
       "path": "src/data/watchConfig.ts",
-      "accessCount": 5.813414251063521,
-      "lastAccessed": 1796046404181,
+      "accessCount": 6.765738533644299,
+      "lastAccessed": 1796047430639,
       "type": "file"
     },
     {
@@ -450,8 +444,8 @@
     },
     {
       "path": "src/three/WatchHero.tsx",
-      "accessCount": 7.950868932108409,
-      "lastAccessed": 1796044333654,
+      "accessCount": 9.740881462982063,
+      "lastAccessed": 1796047667314,
       "type": "file"
     },
     {
@@ -474,14 +468,20 @@
     },
     {
       "path": "src/components/ui/Card.tsx",
-      "accessCount": 1.996555213180375,
-      "lastAccessed": 1796046894874,
+      "accessCount": 3.9813774476394848,
+      "lastAccessed": 1796047838293,
       "type": "file"
     },
     {
       "path": "src/components/Timepiece.tsx",
       "accessCount": 8.986202411641251,
       "lastAccessed": 1796047014466,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Engineering.tsx",
+      "accessCount": 2.9980321218809207,
+      "lastAccessed": 1796047846379,
       "type": "file"
     }
   ],

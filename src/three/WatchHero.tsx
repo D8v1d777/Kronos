@@ -21,6 +21,10 @@ interface WatchHeroProps {
   materialKey?: keyof typeof caseMaterials;
   /** Strap type */
   strapType?: 'link' | 'leather' | 'rubber' | 'nato';
+  /** Show exploded view (driven by morphProgress internally) */
+  showExploded?: boolean;
+  /** Show X-ray view (driven by morphProgress internally) */
+  showXRay?: boolean;
 }
 
 export function WatchHero({
