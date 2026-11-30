@@ -1086,6 +1086,221 @@ img { max-width: 100%; height: auto; display: block; }
   }
 }
 
+/* === Configurator === */
+.configurator {
+  position: relative;
+  background: var(--bg);
+}
+
+.configurator-header {
+  max-width: var(--container-max);
+  margin: 0 auto var(--space-xl);
+  padding: 0 var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--space-md);
+}
+
+.configurator-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 100px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  margin: 0;
+  color: var(--obsidian-100);
+}
+
+.configurator-title em {
+  font-style: normal;
+  color: var(--champagne-300);
+}
+
+.configurator-pinned {
+  position: sticky;
+  top: var(--header-h);
+  height: 100vh;
+  max-width: 720px;
+  margin: 0 auto var(--space-xl);
+}
+
+.configurator-canvas {
+  width: 100%;
+  height: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.configurator-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.configurator-content {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.configurator-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.configurator-summary {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-xl));
+  height: fit-content;
+}
+
+.summary-panel {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: var(--space-lg);
+}
+
+.summary-title {
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 0.7vw, 12px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--obsidian-400);
+  margin: 0 0 var(--space-lg);
+}
+
+.summary-list {
+  margin: 0 0 var(--space-lg);
+  padding: 0;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-item dt {
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 0.7vw, 12px);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--obsidian-400);
+}
+
+.summary-value {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.25vw, 20px);
+  font-weight: 500;
+  color: var(--obsidian-100);
+}
+
+.summary-price {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 0.75vw, 13px);
+  color: var(--champagne-300);
+  margin-left: var(--space-sm);
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: var(--space-md) 0;
+  border-top: 2px solid var(--line-strong);
+  margin-top: var(--space-sm);
+}
+
+.summary-total dt {
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 0.7vw, 12px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--obsidian-300);
+}
+
+.summary-total .summary-value {
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 600;
+  color: var(--champagne-300);
+}
+
+.summary-divider {
+  height: 1px;
+  background: var(--line);
+  margin: var(--space-lg) 0;
+}
+
+.summary-specs-title {
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 0.7vw, 12px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--obsidian-400);
+  margin: 0 0 var(--space-md);
+}
+
+.summary-specs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.summary-specs-grid .spec-card {
+  padding: var(--space-md);
+}
+
+.summary-specs-grid .spec-card-title {
+  font-size: clamp(8px, 0.55vw, 10px);
+  margin-bottom: var(--space-xs);
+}
+
+.summary-specs-grid .spec-card-value {
+  font-size: clamp(14px, 1vw, 16px);
+  margin-bottom: 0;
+}
+
+.summary-cta {
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .configurator-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+  .configurator-pinned {
+    position: relative;
+    height: auto;
+    max-width: 100%;
+  }
+  .configurator-canvas {
+    max-width: 100%;
+    aspect-ratio: 1;
+    max-height: 60vh;
+  }
+  .configurator-layout {
+    grid-template-columns: 1fr;
+  }
+  .configurator-summary {
+    position: relative;
+    top: auto;
+  }
+  .summary-specs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* === Manifesto === */
 .manifesto {
   border-top: 1px solid var(--line);

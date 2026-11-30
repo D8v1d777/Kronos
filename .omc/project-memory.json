@@ -192,14 +192,14 @@
     },
     {
       "path": "src/App.tsx",
-      "accessCount": 27.455058371930857,
-      "lastAccessed": 1796048393391,
+      "accessCount": 29.390352460838788,
+      "lastAccessed": 1796048687080,
       "type": "file"
     },
     {
       "path": "src/styles.css",
-      "accessCount": 30.956660938568273,
-      "lastAccessed": 1796048371722,
+      "accessCount": 31.887540442872382,
+      "lastAccessed": 1796048650351,
       "type": "file"
     },
     {
@@ -230,12 +230,6 @@
       "path": "src/__tests__/ChromeSculpture.test.tsx",
       "accessCount": 2.506679092950314,
       "lastAccessed": 1795952908842,
-      "type": "file"
-    },
-    {
-      "path": "src/animations/scrollChoreography.ts",
-      "accessCount": 2.5103360176320475,
-      "lastAccessed": 1795952887181,
       "type": "file"
     },
     {
@@ -482,6 +476,12 @@
       "path": "src/components/Lifestyle.tsx",
       "accessCount": 1.9991436562107197,
       "lastAccessed": 1796048433988,
+      "type": "file"
+    },
+    {
+      "path": "src/components/Configurator.tsx",
+      "accessCount": 2.998750116652042,
+      "lastAccessed": 1796048750363,
       "type": "file"
     }
   ],
