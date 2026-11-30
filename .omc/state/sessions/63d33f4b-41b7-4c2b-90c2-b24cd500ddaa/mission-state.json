@@ -1,0 +1,69 @@
+{
+  "updatedAt": "2026-11-29T11:58:46.265Z",
+  "missions": [
+    {
+      "id": "session:63d33f4b-41b7-4c2b-90c2-b24cd500ddaa:none",
+      "source": "session",
+      "name": "none",
+      "objective": "Session mission",
+      "createdAt": "2026-11-29T11:34:37.332Z",
+      "updatedAt": "2026-11-29T11:58:46.265Z",
+      "status": "done",
+      "workerCount": 1,
+      "taskCounts": {
+        "total": 1,
+        "pending": 0,
+        "blocked": 0,
+        "inProgress": 0,
+        "completed": 1,
+        "failed": 0
+      },
+      "agents": [
+        {
+          "name": "general-purpose:a5e7af5",
+          "role": "general-purpose",
+          "ownership": "a5e7af5d96a8424a1",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-11-29T11:58:46.265Z"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "session-start:a5e7af5d96a8424a1:2026-11-29T11:34:37.332Z",
+          "at": "2026-11-29T11:34:37.332Z",
+          "kind": "update",
+          "agent": "general-purpose:a5e7af5",
+          "detail": "started general-purpose:a5e7af5",
+          "sourceKey": "session-start:a5e7af5d96a8424a1"
+        },
+        {
+          "id": "session-stop:a46cadd6f0840c375:2026-11-29T11:36:22.431Z",
+          "at": "2026-11-29T11:36:22.431Z",
+          "kind": "completion",
+          "agent": "general-purpose:a5e7af5",
+          "detail": "completed",
+          "sourceKey": "session-stop:a46cadd6f0840c375"
+        },
+        {
+          "id": "session-stop:a5e7af5d96a8424a1:2026-11-29T11:40:43.268Z",
+          "at": "2026-11-29T11:40:43.268Z",
+          "kind": "completion",
+          "agent": "general-purpose:a5e7af5",
+          "detail": "completed",
+          "sourceKey": "session-stop:a5e7af5d96a8424a1"
+        },
+        {
+          "id": "session-stop:a843601cac2319b2d:2026-11-29T11:58:46.265Z",
+          "at": "2026-11-29T11:58:46.265Z",
+          "kind": "completion",
+          "agent": "general-purpose:a5e7af5",
+          "detail": "completed",
+          "sourceKey": "session-stop:a843601cac2319b2d"
+        }
+      ]
+    }
+  ]
+}

@@ -16,6 +16,25 @@ export function ChromeSculpture({
 }: ChromeSculptureProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [webglError, setWebglError] = useState(false);
+  const tempColorRef = useRef(new THREE.Color());
+
+  // Time-based color temperature
+  const getTimeColorTemp = () => {
+    const hour = new Date().getHours();
+    if (hour >= 5 && hour < 8) return { warm: 0.3, cool: 1.0 }; // cold dawn
+    if (hour >= 8 && hour < 17) return { warm: 0.7, cool: 0.8 }; // bright noon
+    if (hour >= 17 && hour < 21) return { warm: 0.9, cool: 0.6 }; // evening
+    return { warm: 0.2, cool: 1.0 }; // dark studio night
+  };
+  const timeColorTempRef = useRef(getTimeColorTemp());
+
+  // Update time color temp periodically
+  useEffect(() => {
+    const interval = setInterval(() => {
+      timeColorTempRef.current = getTimeColorTemp();
+    }, 60000); // Update every minute
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -42,6 +61,15 @@ export function ChromeSculpture({
         powerPreference: 'high-performance',
         preserveDrawingBuffer: false,
       });
+
+      // Check if WebGL context was actually created
+      const canvas = renderer.domElement;
+      const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+      if (!gl) {
+        setWebglError(true);
+        renderer.dispose();
+        return;
+      }
     } catch {
       setWebglError(true);
       return;
@@ -147,6 +175,10 @@ export function ChromeSculpture({
       // Smooth pointer following
       pointer.x += (pointer.tx - pointer.x) * 0.04;
       pointer.y += (pointer.ty - pointer.y) * 0.04;
+
+      // Apply time-based color temperature
+      tempColorRef.current.setHSL(0.58, 0.1, 0.5 + timeColorTempRef.current.warm * 0.3);
+      (material as THREE.ShaderMaterial).uniforms.uTimeColor.value = tempColorRef.current;
 
       // Vertex displacement animation
       const p = geometry.attributes.position as THREE.BufferAttribute;

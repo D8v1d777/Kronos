@@ -1,0 +1,383 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1795952184666,
+  "projectRoot": "/home/D/Kronos",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "react",
+        "version": "19.1.1",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.1.1",
+        "category": "frontend"
+      },
+      {
+        "name": "@playwright/test",
+        "version": "1.65.1",
+        "category": "testing"
+      },
+      {
+        "name": "vite",
+        "version": "7.1.7",
+        "category": "build"
+      },
+      {
+        "name": "vitest",
+        "version": "3.0.0",
+        "category": "testing"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": "npm test",
+    "lintCommand": null,
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "vite --host 0.0.0.0",
+      "build": "tsc -b && vite build",
+      "preview": "vite preview --host 0.0.0.0",
+      "test": "vitest run",
+      "test:watch": "vitest"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": "type-based"
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "docs",
+      "public",
+      "src"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "dist": {
+      "path": "dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 2,
+      "lastAccessed": 1795952184544,
+      "keyFiles": [
+        "index.html",
+        "kronos-mark.svg"
+      ]
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 0,
+      "lastAccessed": 1795952184553,
+      "keyFiles": []
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 1,
+      "lastAccessed": 1795952184591,
+      "keyFiles": [
+        "kronos-mark.svg"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 3,
+      "lastAccessed": 1795952184600,
+      "keyFiles": [
+        "App.tsx",
+        "main.tsx",
+        "styles.css"
+      ]
+    },
+    "dist/assets": {
+      "path": "dist/assets",
+      "purpose": "Static assets",
+      "fileCount": 2,
+      "lastAccessed": 1795952184619,
+      "keyFiles": [
+        "index-jPFDjqaR.js",
+        "index-ja3Zvj8a.css"
+      ]
+    },
+    "src/__tests__": {
+      "path": "src/__tests__",
+      "purpose": "Test files",
+      "fileCount": 7,
+      "lastAccessed": 1795952184630,
+      "keyFiles": [
+        "ChromeSculpture.test.tsx",
+        "ContactOrbit.test.tsx",
+        "InterludeScene.test.tsx"
+      ]
+    },
+    "src/components": {
+      "path": "src/components",
+      "purpose": "UI components",
+      "fileCount": 1,
+      "lastAccessed": 1795952184635,
+      "keyFiles": [
+        "ProjectDetail.tsx"
+      ]
+    },
+    "src/data": {
+      "path": "src/data",
+      "purpose": "Data files",
+      "fileCount": 0,
+      "lastAccessed": 1795952184638,
+      "keyFiles": []
+    },
+    "src/pages": {
+      "path": "src/pages",
+      "purpose": "Page components",
+      "fileCount": 0,
+      "lastAccessed": 1795952184648,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "src/__tests__/setup.ts",
+      "accessCount": 8.969722933803645,
+      "lastAccessed": 1795952145660,
+      "type": "file"
+    },
+    {
+      "path": "src/three/miniScenes/chromaticMatter.ts",
+      "accessCount": 1,
+      "lastAccessed": 1795862180953,
+      "type": "file"
+    },
+    {
+      "path": "src/__tests__/ProjectMiniScene.test.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1795862373621,
+      "type": "file"
+    },
+    {
+      "path": "src/App.tsx",
+      "accessCount": 10.347571147917712,
+      "lastAccessed": 1796029446010,
+      "type": "file"
+    },
+    {
+      "path": "src/three/ProjectMiniScene.tsx",
+      "accessCount": 5.8410142526214655,
+      "lastAccessed": 1795869751559,
+      "type": "file"
+    },
+    {
+      "path": "src/three/miniScenes/afterimage.ts",
+      "accessCount": 1.999811889206812,
+      "lastAccessed": 1795862674197,
+      "type": "file"
+    },
+    {
+      "path": "src/three/miniScenes/interlude.ts",
+      "accessCount": 1.9989291479354039,
+      "lastAccessed": 1795863046258,
+      "type": "file"
+    },
+    {
+      "path": "src/three/InterludeScene.tsx",
+      "accessCount": 6.769731480768004,
+      "lastAccessed": 1795870858525,
+      "type": "file"
+    },
+    {
+      "path": "src/three/miniScenes/contactOrbit.ts",
+      "accessCount": 1.984773585324262,
+      "lastAccessed": 1795865092312,
+      "type": "file"
+    },
+    {
+      "path": "src/three/ContactOrbit.tsx",
+      "accessCount": 7.7322584450389344,
+      "lastAccessed": 1795870819826,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ProjectDetail.tsx",
+      "accessCount": 1.9446782389084887,
+      "lastAccessed": 1795870539876,
+      "type": "file"
+    },
+    {
+      "path": "src/styles.css",
+      "accessCount": 9.22180631768749,
+      "lastAccessed": 1796031030500,
+      "type": "file"
+    },
+    {
+      "path": "src/three/ChromeSculpture.tsx",
+      "accessCount": 6.021136418443172,
+      "lastAccessed": 1795952799642,
+      "type": "file"
+    },
+    {
+      "path": "src/__tests__/ContactOrbit.test.tsx",
+      "accessCount": 1.9973205629727326,
+      "lastAccessed": 1795865136264,
+      "type": "file"
+    },
+    {
+      "path": "src/__tests__/InterludeScene.test.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1795865043402,
+      "type": "file"
+    },
+    {
+      "path": "src/three/shaders/chromeMaterial.ts",
+      "accessCount": 2.5057744618680164,
+      "lastAccessed": 1795952115289,
+      "type": "file"
+    },
+    {
+      "path": "src/three/shaders/environmentMap.ts",
+      "accessCount": 3.4958482054373174,
+      "lastAccessed": 1795953252656,
+      "type": "file"
+    },
+    {
+      "path": "src/main.tsx",
+      "accessCount": 3.0248793487828123,
+      "lastAccessed": 1795952140127,
+      "type": "file"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 1,
+      "lastAccessed": 1795868146930,
+      "type": "file"
+    },
+    {
+      "path": "vite.config.ts",
+      "accessCount": 3.505432827858993,
+      "lastAccessed": 1795953058029,
+      "type": "file"
+    },
+    {
+      "path": "check-rendering.js",
+      "accessCount": 1,
+      "lastAccessed": 1795868863764,
+      "type": "file"
+    },
+    {
+      "path": "check-rendering.cjs",
+      "accessCount": 1,
+      "lastAccessed": 1795869166099,
+      "type": "file"
+    },
+    {
+      "path": "src/__tests__/ChromeSculpture.test.tsx",
+      "accessCount": 2.506679092950314,
+      "lastAccessed": 1795952908842,
+      "type": "file"
+    },
+    {
+      "path": "src/animations/scrollChoreography.ts",
+      "accessCount": 2.5103360176320475,
+      "lastAccessed": 1795952887181,
+      "type": "file"
+    },
+    {
+      "path": "src/animations/entranceSequence.ts",
+      "accessCount": 2.5156123286977263,
+      "lastAccessed": 1795952872697,
+      "type": "file"
+    },
+    {
+      "path": "NOTES.md",
+      "accessCount": 4.7078291205879825,
+      "lastAccessed": 1795954664663,
+      "type": "file"
+    },
+    {
+      "path": "ASSETS.md",
+      "accessCount": 3.7451872030860134,
+      "lastAccessed": 1795953347252,
+      "type": "file"
+    },
+    {
+      "path": "index.html",
+      "accessCount": 1,
+      "lastAccessed": 1795951545277,
+      "type": "file"
+    },
+    {
+      "path": "src/three/KronosCrown.tsx",
+      "accessCount": 5.251987976631259,
+      "lastAccessed": 1796031037025,
+      "type": "file"
+    },
+    {
+      "path": "vitest.config.ts",
+      "accessCount": 1,
+      "lastAccessed": 1795952150346,
+      "type": "file"
+    },
+    {
+      "path": "src/__tests__/KronosCrown.test.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1795952942040,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "accessCount": 1.9966723133780961,
+      "lastAccessed": 1796029591300,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ui/dither-shader.tsx",
+      "accessCount": 2.99615791272572,
+      "lastAccessed": 1796029570368,
+      "type": "file"
+    },
+    {
+      "path": "src/components/dither-shader-demo.tsx",
+      "accessCount": 2.9963891263688422,
+      "lastAccessed": 1796029575814,
+      "type": "file"
+    },
+    {
+      "path": "tsconfig.app.json",
+      "accessCount": 1,
+      "lastAccessed": 1796029320802,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

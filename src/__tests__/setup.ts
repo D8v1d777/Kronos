@@ -8,6 +8,13 @@ global.ResizeObserver = vi.fn().mockImplementation(() => ({
   disconnect: vi.fn(),
 }));
 
+// Mock IntersectionObserver
+global.IntersectionObserver = vi.fn().mockImplementation(() => ({
+  observe: vi.fn(),
+  unobserve: vi.fn(),
+  disconnect: vi.fn(),
+}));
+
 // Mock matchMedia
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
@@ -24,11 +31,15 @@ Object.defineProperty(window, 'matchMedia', {
 });
 
 // Mock requestAnimationFrame
-global.requestAnimationFrame = vi.fn((cb) => setTimeout(cb, 16));
+let rafId = 0;
+global.requestAnimationFrame = vi.fn((cb) => {
+  rafId++;
+  return setTimeout(cb, 16);
+});
 global.cancelAnimationFrame = vi.fn((id) => clearTimeout(id));
 
-// Mock HTMLCanvasElement
-HTMLCanvasElement.prototype.getContext = vi.fn().mockReturnValue({
+// Mock HTMLCanvasElement - return 2D context for '2d', null for 'webgl'/'webgl2'
+const mock2dContext = {
   fillRect: vi.fn(),
   clearRect: vi.fn(),
   getImageData: vi.fn(() => ({ data: new Uint8ClampedArray(4) })),
@@ -65,6 +76,17 @@ HTMLCanvasElement.prototype.getContext = vi.fn().mockReturnValue({
   shadowBlur: 0,
   shadowColor: '',
   globalCompositeOperation: '',
+};
+
+HTMLCanvasElement.prototype.getContext = vi.fn().mockImplementation((contextType: string) => {
+  if (contextType === '2d') {
+    return mock2dContext;
+  }
+  // Return null for webgl/webgl2 - tests will handle WebGL unavailability
+  if (contextType === 'webgl' || contextType === 'webgl2' || contextType === 'experimental-webgl') {
+    return null;
+  }
+  return null;
 });
 
 // Create proper Euler mock
@@ -84,14 +106,40 @@ const createEulerMock = () => {
 // Create proper Vector3 mock
 const createVector3Mock = () => {
   const vec = { x: 0, y: 0, z: 0 };
-  return {
-    ...vec,
+  const methods = {
     set: vi.fn(function(x: number, y: number, z: number) {
       this.x = x; this.y = y; this.z = z;
       return this;
     }),
     copy: vi.fn(),
     clone: vi.fn(() => createVector3Mock()),
+    distanceToSquared: vi.fn(() => 1),
+    add: vi.fn(function() { return this; }),
+    sub: vi.fn(function() { return this; }),
+    multiplyScalar: vi.fn(function() { return this; }),
+    normalize: vi.fn(function() { return this; }),
+    cross: vi.fn(function() { return this; }),
+    crossVectors: vi.fn(function(a: any, b: any) { return this; }),
+    applyMatrix4: vi.fn(function() { return this; }),
+    lerp: vi.fn(function() { return this; }),
+  };
+  return {
+    ...vec,
+    ...methods,
+  };
+};
+
+// Create proper Color mock
+const createColorMock = () => {
+  const color = { r: 1, g: 1, b: 1 };
+  return {
+    ...color,
+    setHSL: vi.fn(function(h: number, s: number, l: number) {
+      this.r = h; this.g = s; this.b = l;
+      return this;
+    }),
+    setRGB: vi.fn(),
+    clone: vi.fn(() => createColorMock()),
   };
 };
 
@@ -152,6 +200,7 @@ vi.mock('three', async () => {
       position: createVector3Mock(),
       aspect: 1,
       updateProjectionMatrix: vi.fn(),
+      lookAt: vi.fn(),
     })),
     IcosahedronGeometry: vi.fn().mockImplementation(() => ({
       attributes: {
@@ -163,11 +212,67 @@ vi.mock('three', async () => {
     TorusGeometry: vi.fn().mockImplementation(() => ({
       dispose: vi.fn(),
     })),
-    BufferAttribute: vi.fn().mockImplementation(() => createBufferAttributeMock()),
-    Mesh: vi.fn().mockImplementation(() => ({
-      rotation: createEulerMock(),
-      scale: createVector3Mock(),
+    TorusKnotGeometry: vi.fn().mockImplementation(() => ({
+      dispose: vi.fn(),
     })),
+    SphereGeometry: vi.fn().mockImplementation(() => ({
+      dispose: vi.fn(),
+    })),
+    TubeGeometry: vi.fn().mockImplementation(() => ({
+      dispose: vi.fn(),
+    })),
+    BufferGeometry: vi.fn().mockImplementation(() => ({
+      setAttribute: vi.fn(),
+      dispose: vi.fn(),
+      attributes: {
+        position: createBufferAttributeMock(),
+      },
+    })),
+    BufferAttribute: vi.fn().mockImplementation(() => createBufferAttributeMock()),
+    CatmullRomCurve3: vi.fn().mockImplementation(() => ({
+      getPoint: vi.fn(() => createVector3Mock()),
+      getTangent: vi.fn(() => createVector3Mock()),
+      getLengths: vi.fn(() => []),
+      getUtoTmapping: vi.fn(() => []),
+      getTangentAt: vi.fn(() => createVector3Mock()),
+      computeFrenetFrames: vi.fn(),
+    })),
+    Float32BufferAttribute: vi.fn().mockImplementation(() => createBufferAttributeMock()),
+    Points: vi.fn().mockImplementation(() => ({
+      rotation: createEulerMock(),
+      material: { opacity: 1, dispose: vi.fn() },
+      geometry: {
+        attributes: {
+          position: createBufferAttributeMock(),
+        },
+        dispose: vi.fn(),
+      },
+    })),
+    PointsMaterial: vi.fn().mockImplementation(() => ({
+      dispose: vi.fn(),
+      opacity: 1,
+    })),
+    Mesh: vi.fn().mockImplementation((geometry: any, material: any) => {
+      const mat = material && typeof material === 'object' && 'dispose' in material
+        ? material
+        : { opacity: 1, dispose: vi.fn() };
+      const scaleMock = createVector3Mock();
+      scaleMock.setScalar = vi.fn(function() { return this; });
+      const positionMock = createVector3Mock();
+      positionMock.set = vi.fn(function() { return this; });
+      return {
+        rotation: createEulerMock(),
+        scale: scaleMock,
+        position: positionMock,
+        material: mat,
+        geometry: geometry ?? {
+          dispose: vi.fn(),
+          attributes: {
+            position: createBufferAttributeMock(),
+          },
+        },
+      };
+    }),
     ShaderMaterial: vi.fn().mockImplementation(() => ({
       uniforms: {
         uTime: { value: 0 },
@@ -183,14 +288,21 @@ vi.mock('three', async () => {
     })),
     MeshPhysicalMaterial: vi.fn().mockImplementation(() => ({
       dispose: vi.fn(),
+      opacity: 1,
     })),
     MeshBasicMaterial: vi.fn().mockImplementation(() => ({
       dispose: vi.fn(),
+      opacity: 1,
     })),
-    Color: vi.fn().mockImplementation(() => ({})),
+    Color: vi.fn().mockImplementation(() => createColorMock()),
     Vector3: vi.fn().mockImplementation(() => createVector3Mock()),
     Clock: vi.fn().mockImplementation(() => ({
       getElapsedTime: vi.fn(() => 0),
+    })),
+    Group: vi.fn().mockImplementation(() => ({
+      add: vi.fn(),
+      rotation: createEulerMock(),
+      scale: createVector3Mock(),
     })),
   };
 });

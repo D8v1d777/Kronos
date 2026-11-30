@@ -107,6 +107,7 @@ export const chromeFragmentShader = `
   uniform float uEnvMapIntensity;
   uniform float uRoughness;
   uniform float uMetalness;
+  uniform vec3 uTimeColor;
 
   // Fresnel-Schlick approximation
   float fresnelSchlick(float cosTheta, float F0) {
@@ -162,8 +163,12 @@ export const chromeFragmentShader = `
     vec3 H = normalize(V + vec3(0.0, 0.0, 1.0)); // Approximate light direction
     float NdotH = max(dot(N, H), 0.0);
 
-    // Base chrome color
-    vec3 baseColor = mix(vec3(0.92, 0.94, 0.98), vec3(0.75, 0.8, 0.9), vUv.y);
+    // Base chrome color with time-based temperature
+    // uTimeColor.r = warm factor, uTimeColor.g = cool factor
+    vec3 coolSilver = vec3(0.92, 0.94, 0.98);
+    vec3 warmSilver = vec3(0.98, 0.95, 0.90);
+    vec3 baseColor = mix(coolSilver, warmSilver, uTimeColor.r);
+    baseColor = mix(baseColor, vec3(0.75, 0.8, 0.9), vUv.y);
 
     // Iridescence
     float thickness = mix(180.0, 680.0, vUv.x) + sin(uTime * 0.5 + vWorldPosition.x * 2.0) * 80.0;
@@ -179,9 +184,10 @@ export const chromeFragmentShader = `
     color += specular;
     color += iridescenceColor * (1.0 - NdotV) * 0.6;
 
-    // Edge glow
+    // Edge glow with time color influence
     float edge = pow(1.0 - NdotV, 3.0);
-    color += vec3(0.3, 0.4, 0.6) * edge * 0.4 * uEnvMapIntensity;
+    vec3 edgeColor = mix(vec3(0.3, 0.4, 0.6), vec3(0.6, 0.5, 0.3), uTimeColor.r);
+    color += edgeColor * edge * 0.4 * uEnvMapIntensity;
 
     // Tone mapping will be handled by renderer
     gl_FragColor = vec4(color, 1.0);
@@ -212,6 +218,7 @@ export function createChromeMaterial(
     uniforms: {
       uEnvMap: { value: envMap },
       uTime: { value: 0 },
+      uTimeColor: { value: new THREE.Vector3(0.5, 0.8, 0) }, // warm, cool, reserved
       uIridescence: { value: iridescence },
       uEnvMapIntensity: { value: envMapIntensity },
       uRoughness: { value: roughness },
@@ -232,16 +239,16 @@ export function createRingMaterial(
   options: { iridescence?: number; color?: THREE.ColorRepresentation } = {}
 ): THREE.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial({
-    color: options.color ?? '#b8c5dc',
+    color: options.color ?? '#F2F4F7',
     metalness: 1,
-    roughness: 0.12,
+    roughness: 0.08,
     envMap,
     envMapIntensity: 1.6,
     iridescence: options.iridescence ?? 0.7,
     iridescenceIOR: 1.35,
     iridescenceThicknessRange: [100, 600],
     clearcoat: 1,
-    clearcoatRoughness: 0.05,
+    clearcoatRoughness: 0.03,
     side: THREE.DoubleSide,
   });
 }

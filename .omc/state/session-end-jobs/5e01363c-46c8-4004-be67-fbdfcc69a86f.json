@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "jobId": "94bbc10d-dc54-41d8-8243-6f29e63bfdb2",
+  "sessionId": "5e01363c-46c8-4004-be67-fbdfcc69a86f",
+  "scopeKey": "1ce89dafd64857ae0212c36450a39b2e0db8976acac9921ad2d5ea2f793ade58",
+  "revision": 8,
+  "createdAt": "2026-11-28T13:21:21.316Z",
+  "updatedAt": "2026-11-29T11:36:27.335Z",
+  "producerGraceExpiresAt": "2026-11-28T13:21:51.321Z",
+  "bestEffortDeadlineAt": "2026-11-28T13:22:44.321Z",
+  "producers": {
+    "core": {
+      "state": "no-op",
+      "intentKey": "02e1f9a65d0f08b0a59698d344056696d8fc0c4462bcb8d69138a04a58603353",
+      "payloadDigest": "02e1f9a65d0f08b0a59698d344056696d8fc0c4462bcb8d69138a04a58603353",
+      "sealedAt": "2026-11-29T11:36:27.335Z",
+      "sealedBy": "recovery"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-11-28T13:21:21.417Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "3014109a0444ac4f60137d9831c49da797905e8b4939d8d05712ffd8323af242",
+      "payload": {
+        "transcriptPath": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+        "cwd": "/home/D/Kronos",
+        "reason": "other",
+        "input": {
+          "session_id": "5e01363c-46c8-4004-be67-fbdfcc69a86f",
+          "transcript_path": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+          "cwd": "/home/D/Kronos",
+          "prompt_id": "5fd13b53-9828-4ccf-a410-1c040d5a3e46",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-deadline-expired"
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "a58590cd0e070ca240dc8981205b4138ea8c67ac4537f83ddaa45678173eaaf7",
+      "payload": {
+        "transcriptPath": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+        "cwd": "/home/D/Kronos",
+        "reason": "other",
+        "input": {
+          "session_id": "5e01363c-46c8-4004-be67-fbdfcc69a86f",
+          "transcript_path": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+          "cwd": "/home/D/Kronos",
+          "prompt_id": "5fd13b53-9828-4ccf-a410-1c040d5a3e46",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-11-28T13:21:21.417Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "ecef8b4539b51996821aeee48960a02b301236aba21f4df9c8a8fd564d8a619a",
+      "payload": {
+        "transcriptPath": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+        "cwd": "/home/D/Kronos",
+        "reason": "other",
+        "input": {
+          "session_id": "5e01363c-46c8-4004-be67-fbdfcc69a86f",
+          "transcript_path": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+          "cwd": "/home/D/Kronos",
+          "prompt_id": "5fd13b53-9828-4ccf-a410-1c040d5a3e46",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "ff8b2c9b735cdf0cc4030ee922afb4ce08071fbe6a64ca2b345cbc367013021e",
+      "payload": {
+        "transcriptPath": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+        "cwd": "/home/D/Kronos",
+        "reason": "other",
+        "input": {
+          "session_id": "5e01363c-46c8-4004-be67-fbdfcc69a86f",
+          "transcript_path": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+          "cwd": "/home/D/Kronos",
+          "prompt_id": "5fd13b53-9828-4ccf-a410-1c040d5a3e46",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "0fdc5dda57a3e2901adda6ab218e7ae806667e8463397484cd17d80f18014c5b",
+      "payload": {
+        "transcriptPath": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+        "cwd": "/home/D/Kronos",
+        "reason": "other",
+        "input": {
+          "session_id": "5e01363c-46c8-4004-be67-fbdfcc69a86f",
+          "transcript_path": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+          "cwd": "/home/D/Kronos",
+          "prompt_id": "5fd13b53-9828-4ccf-a410-1c040d5a3e46",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "027b4d4539dcbea5eb443289f6541009423a8386b2b668f0bf84cdf39a32954f",
+      "payload": {
+        "transcriptPath": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+        "cwd": "/home/D/Kronos",
+        "reason": "other",
+        "input": {
+          "session_id": "5e01363c-46c8-4004-be67-fbdfcc69a86f",
+          "transcript_path": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+          "cwd": "/home/D/Kronos",
+          "prompt_id": "5fd13b53-9828-4ccf-a410-1c040d5a3e46",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "9556899fd1c339f3bf6a69954ad6fb3dbbf53942514784d19309cb623d274fc6",
+      "payload": {
+        "transcriptPath": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+        "cwd": "/home/D/Kronos",
+        "reason": "other",
+        "input": {
+          "session_id": "5e01363c-46c8-4004-be67-fbdfcc69a86f",
+          "transcript_path": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+          "cwd": "/home/D/Kronos",
+          "prompt_id": "5fd13b53-9828-4ccf-a410-1c040d5a3e46",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "caeeecde0f8e4af4e89bef71b9d527767d0a484d5406397391dceb6b9037efb4",
+      "payload": {
+        "transcriptPath": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+        "cwd": "/home/D/Kronos",
+        "reason": "other",
+        "input": {
+          "session_id": "5e01363c-46c8-4004-be67-fbdfcc69a86f",
+          "transcript_path": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+          "cwd": "/home/D/Kronos",
+          "prompt_id": "5fd13b53-9828-4ccf-a410-1c040d5a3e46",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "6508e3f124705634e804a2b8ae00b0866a0c43cc7dd5cf257cc324abfb8b32c3",
+      "payload": {
+        "transcriptPath": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+        "cwd": "/home/D/Kronos",
+        "reason": "other",
+        "input": {
+          "session_id": "5e01363c-46c8-4004-be67-fbdfcc69a86f",
+          "transcript_path": "/home/D/.claude/projects/-home-D/5e01363c-46c8-4004-be67-fbdfcc69a86f.jsonl",
+          "cwd": "/home/D/Kronos",
+          "prompt_id": "5fd13b53-9828-4ccf-a410-1c040d5a3e46",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    }
+  },
+  "owner": null,
+  "phase": "complete",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-11-29T11:36:27.240Z",
+    "ownerNonce": "0c3225e7-1153-45cb-938b-94dac0a3d59a"
+  },
+  "completion": {
+    "completedAt": "2026-11-29T11:36:27.335Z",
+    "terminalDigest": "1c43744777e9c9cdb2fc23f9a56b41df1b4fd27cc5c9528a28b71659417a1c99",
+    "terminalRevision": 8
+  }
+}
