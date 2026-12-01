@@ -5,6 +5,7 @@ export const chromeVertexShader = `
   varying vec3 vNormal;
   varying vec2 vUv;
   varying vec3 vViewPosition;
+  varying vec2 vUv2;
 
   uniform float uTime;
   uniform float uDisplacementScale;
@@ -69,11 +70,12 @@ export const chromeVertexShader = `
 
   void main() {
     vUv = uv;
+    vUv2 = uv2;
     vNormal = normalize(normalMatrix * normal);
 
     vec3 displaced = position;
 
-    // Multi-octave displacement for organic liquid feel
+    // Multi-octave displacement for organic liquid feel - ALL ON GPU
     float time = uTime * 0.15;
     vec3 noisePos = position * 1.8 + uNoiseOffset;
 
@@ -100,6 +102,7 @@ export const chromeFragmentShader = `
   varying vec3 vNormal;
   varying vec2 vUv;
   varying vec3 vViewPosition;
+  varying vec2 vUv2;
 
   uniform sampler2D uEnvMap;
   uniform float uTime;

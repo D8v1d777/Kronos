@@ -1,5 +1,10 @@
 import { render, screen, cleanup } from '@testing-library/react';
 import { KronosCrown } from '../three/KronosCrown';
+import { ThreeProvider } from '../three/ThreeContext';
+
+const renderWithProvider = (ui: React.ReactElement) => {
+  return render(<ThreeProvider quality="low">{ui}</ThreeProvider>);
+};
 
 describe('KronosCrown', () => {
   afterEach(() => {
@@ -7,31 +12,32 @@ describe('KronosCrown', () => {
   });
 
   test('mounts and unmounts without error', () => {
-    const { unmount } = render(<KronosCrown aria-label="Test crown" />);
+    const { unmount } = renderWithProvider(<KronosCrown aria-label="Test crown" />);
     expect(screen.getByRole('img')).toBeInTheDocument();
     expect(() => unmount()).not.toThrow();
   });
 
-  test('renders container div with img role', () => {
-    render(<KronosCrown />);
+  test('renders container with img role', () => {
+    renderWithProvider(<KronosCrown />);
     const container = screen.getByRole('img');
+    // In test environment, WebGL fails so fallback div is rendered
     expect(container).toBeInstanceOf(HTMLDivElement);
   });
 
   test('applies custom className', () => {
-    const { container } = render(<KronosCrown className="custom-class" />);
-    const div = container.firstChild as HTMLElement;
-    expect(div.classList.contains('custom-class')).toBe(true);
+    const { container } = renderWithProvider(<KronosCrown className="custom-class" />);
+    const canvas = container.firstChild as HTMLElement;
+    expect(canvas.classList.contains('custom-class')).toBe(true);
   });
 
   test('accepts morphProgress prop', () => {
-    const { unmount } = render(<KronosCrown morphProgress={0.5} />);
+    const { unmount } = renderWithProvider(<KronosCrown morphProgress={0.5} />);
     expect(screen.getByRole('img')).toBeInTheDocument();
     expect(() => unmount()).not.toThrow();
   });
 
   test('accepts quality prop', () => {
-    const { unmount } = render(<KronosCrown quality="low" />);
+    const { unmount } = renderWithProvider(<KronosCrown quality="low" />);
     expect(screen.getByRole('img')).toBeInTheDocument();
     expect(() => unmount()).not.toThrow();
   });

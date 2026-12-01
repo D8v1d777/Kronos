@@ -15,6 +15,7 @@ const lifestyleImages = [
 export function Lifestyle() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<Array<HTMLElement | null>>([]);
+  const heroImgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,7 +26,7 @@ export function Lifestyle() {
 
     const ctx = gsap.context(() => {
       // Parallax hero image
-      const heroImage = document.querySelector('.lifestyle-hero-img');
+      const heroImage = heroImgRef.current;
       if (heroImage) {
         gsap.to(heroImage, {
           yPercent: 20,
@@ -91,14 +92,14 @@ export function Lifestyle() {
   return (
     <section ref={sectionRef} className="lifestyle section" id="lifestyle" aria-labelledby="lifestyle-title">
       <div className="lifestyle-hero" aria-hidden="true">
-        <div className="lifestyle-hero-img" style={{
-          backgroundImage: 'url(/images/lifestyle/lifestyle-hero.webp)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}>
-          <div className="lifestyle-hero-overlay" />
-        </div>
+        <img
+          ref={heroImgRef}
+          className="lifestyle-hero-img"
+          src="/images/lifestyle/lifestyle-hero.webp"
+          alt=""
+          aria-hidden="true"
+        />
+        <div className="lifestyle-hero-overlay" />
       </div>
       <div className="lifestyle-content">
         <div className="lifestyle-header">
@@ -118,12 +119,13 @@ export function Lifestyle() {
               ref={el => { imageRefs.current[i] = el; }}
               style={{ transitionDelay: `${i * 50}ms` }}
             >
-              <div className="lifestyle-gallery-img" style={{
-                backgroundImage: `url(${img.src})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundRepeat: 'no-repeat',
-              }} aria-hidden="true" />
+              <img
+                className="lifestyle-gallery-img"
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                aria-hidden="true"
+              />
               <figcaption className="lifestyle-caption">{img.caption}</figcaption>
             </figure>
           ))}
