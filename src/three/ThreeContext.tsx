@@ -65,9 +65,9 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
     if (isInitialized.current) return;
 
     // Shared scene and camera (created regardless of renderer success for cleanup safety)
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    camera.position.set(0, 0, 5);
+    const scene = mainSceneRef.current ?? new THREE.Scene();
+    const camera = mainCameraRef.current ?? new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+    if (!mainCameraRef.current) camera.position.set(0, 0, 5);
 
     mainSceneRef.current = scene;
     mainCameraRef.current = camera;
@@ -158,7 +158,13 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
     canvas: HTMLCanvasElement,
     options: { quality: 'low' | 'medium' | 'high'; cameraPosition?: THREE.Vector3; fov?: number; priority?: number }
   ) => {
-    if (!mainSceneRef.current || !mainCameraRef.current) return;
+    if (!mainSceneRef.current) {
+      mainSceneRef.current = new THREE.Scene();
+    }
+    if (!mainCameraRef.current) {
+      mainCameraRef.current = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+      mainCameraRef.current.position.set(0, 0, 5);
+    }
     if (registeredCanvases.current.has(canvas)) return;
 
     const camera = mainCameraRef.current.clone();
