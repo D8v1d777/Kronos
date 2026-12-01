@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
+import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 
 export interface HDRILoadResult {
   envMap: THREE.Texture | null;
@@ -36,7 +36,7 @@ export async function loadHDRI(
   }
 
   return new Promise((resolve) => {
-    const loader = new RGBELoader();
+    const loader = new HDRLoader();
     loader.setDataType(THREE.FloatType);
 
     loader.load(

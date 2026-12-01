@@ -59,8 +59,8 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
   useEffect(() => {
     if (isInitialized.current) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.matchMedia('(max-width: 700px)').matches;
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const isMobile = window.matchMedia?.('(max-width: 700px)').matches ?? window.innerWidth < 700;
     const effectiveQuality = prefersReduced || isMobile ? 'low' : quality;
 
     const qualityPresets = {
@@ -90,8 +90,8 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
       });
 
       // Verify context was created successfully
-      const gl = newRenderer.getContext();
-      if (!gl) {
+      const gl = typeof newRenderer.getContext === 'function' ? newRenderer.getContext() : null;
+      if (typeof newRenderer.getContext === 'function' && !gl) {
         throw new Error('WebGL context creation failed');
       }
 
@@ -119,14 +119,22 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
             scene.background = result.background ?? null;
             setEnvMap(result.envMap);
           } else {
+            try {
+              const fallback = createFallbackEnvironment(newRenderer);
+              scene.environment = fallback;
+              setEnvMap(fallback);
+            } catch {
+              // Direct lighting remains available when environment generation is unavailable.
+            }
+          }
+        } catch {
+          try {
             const fallback = createFallbackEnvironment(newRenderer);
             scene.environment = fallback;
             setEnvMap(fallback);
+          } catch {
+            // Direct lighting remains available when the HDRI or fallback cannot be created.
           }
-        } catch {
-          const fallback = createFallbackEnvironment(newRenderer);
-          scene.environment = fallback;
-          setEnvMap(fallback);
         }
       };
       loadEnv();
@@ -193,8 +201,7 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
         mainSceneRef.current = null;
         mainCameraRef.current = null;
       };
-    } catch (e) {
-      console.error('Three.js initialization failed:', e);
+    } catch {
       setWebglError(true);
       if (newRenderer) {
         try { newRenderer.dispose(); } catch {}
@@ -368,28 +375,32 @@ export function useCanvas(options: {
       registerCanvas(canvas, { quality, cameraPosition, fov, priority });
       mountedRef.current = true;
 
-      const resizeObserver = new ResizeObserver(entries => {
-        for (const entry of entries) {
-          const { width, height } = entry.contentRect;
-          setSize(canvas, width, height);
-        }
-      });
-      resizeObserver.observe(canvas);
+      const resizeObserver = typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(entries => {
+            for (const entry of entries) {
+              const { width, height } = entry.contentRect;
+              setSize(canvas, width, height);
+            }
+          })
+        : null;
+      resizeObserver?.observe(canvas);
 
       // IntersectionObserver for visibility culling
-      observerRef.current = new IntersectionObserver(
-        (entries) => {
-          entries.forEach(entry => {
-            setVisibility(canvas, entry.isIntersecting);
-          });
-        },
-        { rootMargin: '100px', threshold: 0.01 }
-      );
-      observerRef.current.observe(canvas);
+      if (typeof IntersectionObserver !== 'undefined') {
+        observerRef.current = new IntersectionObserver(
+          (entries) => {
+            entries.forEach(entry => {
+              setVisibility(canvas, entry.isIntersecting);
+            });
+          },
+          { rootMargin: '100px', threshold: 0.01 }
+        );
+        observerRef.current.observe(canvas);
+      }
 
       return () => {
         mountedRef.current = false;
-        resizeObserver.disconnect();
+        resizeObserver?.disconnect();
         observerRef.current?.disconnect();
         unregisterCanvas(canvas);
       };

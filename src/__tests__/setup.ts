@@ -167,6 +167,7 @@ vi.mock('three', async () => {
   return {
     ...actual,
     WebGLRenderer: vi.fn().mockImplementation(() => ({
+      getContext: vi.fn(() => null),
       setPixelRatio: vi.fn(),
       setSize: vi.fn(),
       render: vi.fn(),
