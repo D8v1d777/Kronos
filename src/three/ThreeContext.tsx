@@ -31,6 +31,7 @@ interface ThreeProviderProps {
 
 interface RegisteredCanvas {
   canvas: HTMLCanvasElement;
+  renderer: THREE.WebGLRenderer;
   renderFn: () => void;
   animateFn?: () => void;
   frameId: number | null;
@@ -165,7 +166,7 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
             entry.lastRenderTime = now;
             try {
               entry.animateFn?.();
-              newRenderer?.render(entry.scene, entry.camera);
+              entry.renderer.render(entry.scene, entry.camera);
             } catch (e) {
               console.warn('Render error for canvas:', e);
             }
@@ -228,6 +229,22 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
     if (!renderer || !mainSceneRef.current || !mainCameraRef.current) return;
 
     const camera = mainCameraRef.current.clone();
+    const canvasRenderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: options.quality !== 'low',
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: false,
+    });
+    const pixelRatio = options.quality === 'high'
+      ? Math.min(window.devicePixelRatio || 1, 1.6)
+      : options.quality === 'medium'
+        ? Math.min(window.devicePixelRatio || 1, 1.4)
+        : 1;
+    canvasRenderer.setPixelRatio(pixelRatio);
+    canvasRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    canvasRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    canvasRenderer.toneMappingExposure = 1;
     if (options.cameraPosition) camera.position.copy(options.cameraPosition);
     if (options.fov) camera.fov = options.fov;
     camera.updateProjectionMatrix();
@@ -238,6 +255,7 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
 
     const entry: RegisteredCanvas = {
       canvas,
+      renderer: canvasRenderer,
       renderFn: () => {},
       frameId: null,
       width: canvas.clientWidth,
@@ -249,6 +267,7 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
       visible: true,
       lastRenderTime: 0,
     };
+    canvasRenderer.setSize(Math.max(1, entry.width), Math.max(1, entry.height), false);
     registeredCanvases.current.set(canvas, entry);
   };
 
@@ -256,6 +275,7 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
     const entry = registeredCanvases.current.get(canvas);
     if (entry) {
       if (entry.frameId) cancelAnimationFrame(entry.frameId);
+      entry.renderer.dispose();
       entry.scene.traverse(obj => {
         if (obj instanceof THREE.Mesh) {
           obj.geometry.dispose();
@@ -277,6 +297,7 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
       entry.height = height;
       entry.camera.aspect = width / height;
       entry.camera.updateProjectionMatrix();
+      entry.renderer.setSize(Math.max(1, width), Math.max(1, height), false);
     }
   };
 
