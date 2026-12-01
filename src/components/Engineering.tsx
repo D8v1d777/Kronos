@@ -4,7 +4,6 @@ import { FeatureCard } from './ui/Card';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { engineeringCopy } from '../data/copy';
-import { useCanvas } from '../three/ThreeContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,19 +21,8 @@ export function Engineering() {
   const watchHeroRef = useRef<HTMLDivElement>(null);
   const calloutRefs = useRef<Array<HTMLDivElement | null>>([]);
   const [morphProgress, setMorphProgress] = useState(0);
-  const [showFallback, setShowFallback] = useState(false);
 
-  const { canvasRef, webglError } = useCanvas({
-    quality: 'medium',
-    priority: 70,
-  });
 
-  // Show fallback immediately on WebGL error to prevent black screen flash
-  useEffect(() => {
-    if (webglError) {
-      setShowFallback(true);
-    }
-  }, [webglError]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -101,26 +89,6 @@ export function Engineering() {
     <section ref={sectionRef} className="engineering section" id="engineering" aria-labelledby="engineering-title">
       <div className="engineering-pinned" ref={watchHeroRef}>
         <div className="engineering-canvas">
-          {(showFallback || webglError) ? (
-            <div
-              className="watch-hero webgl-fallback"
-              role="img"
-              aria-label="Kronos Timepiece exploded engineering view"
-              style={{
-                width: '100%',
-                height: '100%',
-                background: 'radial-gradient(ellipse at 45% 42%, #D4BA7A 0%, #B8B4AF 15%, #3D3B38 35%, transparent 70%)',
-              }}
-            />
-          ) : (
-            <canvas
-              ref={canvasRef}
-              className="watch-hero"
-              role="img"
-              aria-label="Kronos Timepiece exploded engineering view"
-              style={{ width: '100%', height: '100%', display: 'block' }}
-            />
-          )}
           <WatchHero
             quality="medium"
             morphProgress={morphProgress}

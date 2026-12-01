@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useThree } from './ThreeContext';
 import { createWatchCaseGeometry, createBezelGeometry, createCrystalGeometry } from './WatchCase';
@@ -32,8 +32,9 @@ export function WatchHero({
   strapType = 'link',
 }: WatchHeroProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const { renderer, scene, envMap, registerCanvas, unregisterCanvas, setAnimateObjects, webglError: contextWebglError } = useThree();
-  const webglError = contextWebglError;
+  const { renderer, envMap, registerCanvas, unregisterCanvas, setAnimateObjects, getCanvasScene, webglError: contextWebglError } = useThree();
+  const [localWebglError, setLocalWebglError] = useState(false);
+  const webglError = contextWebglError || localWebglError;
 
   // Refs for frequently changing values
   const morphProgressRef = useRef(morphProgress);
@@ -76,23 +77,32 @@ export function WatchHero({
 
   // Initialize scene content once
   const initializedRef = useRef(false);
+  const renderSceneRef = useRef<THREE.Scene | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !renderer || !scene || !envMap || initializedRef.current) return;
+    if (!canvas || initializedRef.current) return;
 
+    const context = canvas.getContext('webgl2', { alpha: true }) || canvas.getContext('webgl', { alpha: true });
+    if (!context) {
+      setLocalWebglError(true);
+      return;
+    }
     const mount = canvas.parentElement;
     if (!mount) return;
+
+    // Register before creating resources so every object is owned by this canvas scene.
+    registerCanvas(canvas, { quality, priority: 100 });
+    const renderScene = getCanvasScene(canvas);
+    if (!renderScene) return;
+    renderSceneRef.current = renderScene;
+
+    if (!renderer || !envMap) return;
 
     // If ThreeContext already detected WebGL failure, skip initialization
     if (webglError) return;
 
     try {
-      const ctx = canvas.getContext('webgl2', { alpha: true }) || canvas.getContext('webgl', { alpha: true });
-      if (!ctx) {
-        return; // ThreeContext handles the error state
-      }
-
       const small = window.matchMedia('(max-width: 700px)').matches;
       const qualityPresets = {
         low: { subdivisions: 16 },
@@ -180,7 +190,7 @@ export function WatchHero({
           linkMesh.rotation.setFromVector3(rotations[i].toVector3());
           linkMesh.castShadow = true;
           linkMesh.receiveShadow = true;
-          scene.add(linkMesh);
+          renderScene.add(linkMesh);
           strapMeshesRef.current.push(linkMesh);
           originalPositionsRef.current.set(linkMesh, linkMesh.position.clone());
           explodedPositionsRef.current.set(linkMesh, new THREE.Vector3(
@@ -201,7 +211,7 @@ export function WatchHero({
         strapMesh.position.set(0, -1.5, 0);
         strapMesh.castShadow = true;
         strapMesh.receiveShadow = true;
-        scene.add(strapMesh);
+        renderScene.add(strapMesh);
         strapMeshesRef.current.push(strapMesh);
         originalPositionsRef.current.set(strapMesh, strapMesh.position.clone());
         explodedPositionsRef.current.set(strapMesh, new THREE.Vector3(0, -2.5, -0.5));
@@ -211,7 +221,7 @@ export function WatchHero({
       const caseMesh = new THREE.Mesh(caseGeometry, caseMaterial);
       caseMesh.castShadow = true;
       caseMesh.receiveShadow = true;
-      scene.add(caseMesh);
+      renderScene.add(caseMesh);
       caseMeshRef.current = caseMesh;
       originalPositionsRef.current.set(caseMesh, new THREE.Vector3(0, 0, 0));
       explodedPositionsRef.current.set(caseMesh, new THREE.Vector3(0, 0.8, -0.5));
@@ -219,7 +229,7 @@ export function WatchHero({
       const bezelMesh = new THREE.Mesh(bezelGeometry, bevelMaterial);
       bezelMesh.castShadow = true;
       bezelMesh.receiveShadow = true;
-      scene.add(bezelMesh);
+      renderScene.add(bezelMesh);
       bezelMeshRef.current = bezelMesh;
       originalPositionsRef.current.set(bezelMesh, new THREE.Vector3(0, 0, 0));
       explodedPositionsRef.current.set(bezelMesh, new THREE.Vector3(0, 1.0, -0.5));
@@ -227,7 +237,7 @@ export function WatchHero({
       const crystalMesh = new THREE.Mesh(crystalGeometry, sapphireMaterial);
       crystalMesh.castShadow = false;
       crystalMesh.receiveShadow = true;
-      scene.add(crystalMesh);
+      renderScene.add(crystalMesh);
       crystalMeshRef.current = crystalMesh;
       originalPositionsRef.current.set(crystalMesh, new THREE.Vector3(0, 0, 0));
       explodedPositionsRef.current.set(crystalMesh, new THREE.Vector3(0, 1.2, -0.3));
@@ -236,7 +246,7 @@ export function WatchHero({
       crownMesh.position.set(1.05, 0, 0);
       crownMesh.castShadow = true;
       crownMesh.receiveShadow = true;
-      scene.add(crownMesh);
+      renderScene.add(crownMesh);
       crownMeshRef.current = crownMesh;
       originalPositionsRef.current.set(crownMesh, new THREE.Vector3(1.05, 0, 0));
       explodedPositionsRef.current.set(crownMesh, new THREE.Vector3(1.5, 0.3, -0.5));
@@ -245,7 +255,7 @@ export function WatchHero({
       dialMesh.position.set(0, 0, 0.55);
       dialMesh.castShadow = false;
       dialMesh.receiveShadow = true;
-      scene.add(dialMesh);
+      renderScene.add(dialMesh);
       dialMeshRef.current = dialMesh;
       originalPositionsRef.current.set(dialMesh, new THREE.Vector3(0, 0, 0.55));
       explodedPositionsRef.current.set(dialMesh, new THREE.Vector3(0, 0, 1.0));
@@ -263,7 +273,7 @@ export function WatchHero({
         markersMesh.setMatrixAt(i, dummy.matrix);
       }
       markersMesh.position.set(0, 0, 0.55);
-      scene.add(markersMesh);
+      renderScene.add(markersMesh);
       hourMarkersRef.current = markersMesh;
       originalPositionsRef.current.set(markersMesh, new THREE.Vector3(0, 0, 0.55));
       explodedPositionsRef.current.set(markersMesh, new THREE.Vector3(0, 0, 1.2));
@@ -276,7 +286,7 @@ export function WatchHero({
       const pinion = new THREE.Mesh(handGeometries.pinion, bevelMaterial);
       handsGroup.add(hourHand, minuteHand, secondHand, pinion);
       handsGroup.position.set(0, 0, 0.55);
-      scene.add(handsGroup);
+      renderScene.add(handsGroup);
       handsGroupRef.current = handsGroup;
       hourHandRef.current = hourHand;
       minuteHandRef.current = minuteHand;
@@ -287,7 +297,7 @@ export function WatchHero({
       // Date window
       const dateWindowMesh = new THREE.Mesh(dateWindowGeometry, createDialMaterialSimple(envMap, { baseColor: 0x0A0A0A }));
       dateWindowMesh.position.set(0.7, 0, 0.65);
-      scene.add(dateWindowMesh);
+      renderScene.add(dateWindowMesh);
       dateWindowRef.current = dateWindowMesh;
       originalPositionsRef.current.set(dateWindowMesh, dateWindowMesh.position.clone());
       explodedPositionsRef.current.set(dateWindowMesh, new THREE.Vector3(1.0, 0, 1.2));
@@ -295,7 +305,7 @@ export function WatchHero({
       // Cyclops
       const cyclopsMesh = new THREE.Mesh(cyclopsGeometry, createSapphireMaterialSimple(envMap));
       cyclopsMesh.position.set(0.7, 0, 0.8);
-      scene.add(cyclopsMesh);
+      renderScene.add(cyclopsMesh);
       cyclopsRef.current = cyclopsMesh;
       originalPositionsRef.current.set(cyclopsMesh, cyclopsMesh.position.clone());
       explodedPositionsRef.current.set(cyclopsMesh, new THREE.Vector3(1.0, 0, 1.4));
@@ -311,15 +321,15 @@ export function WatchHero({
       keyLight.shadow.camera.right = 3;
       keyLight.shadow.camera.top = 3;
       keyLight.shadow.camera.bottom = -3;
-      scene.add(keyLight);
+      renderScene.add(keyLight);
 
       const fillLight = new THREE.DirectionalLight(0xE8F0FF, 0.8);
       fillLight.position.set(-2, 2, -2);
-      scene.add(fillLight);
+      renderScene.add(fillLight);
 
       const rimLight = new THREE.DirectionalLight(0xFFF0E0, 1.2);
       rimLight.position.set(0, -3, -4);
-      scene.add(rimLight);
+      renderScene.add(rimLight);
 
       initializedRef.current = true;
 
@@ -345,9 +355,6 @@ export function WatchHero({
       canvas.addEventListener('pointerleave', onLeave);
       canvas.addEventListener('touchmove', onTouch, { passive: true });
       canvas.addEventListener('touchend', onLeave);
-
-      // Register canvas with animate function - with priority for visibility culling
-      registerCanvas(canvas, { quality, priority: 100 });
 
       // Create animate function
       const clock = new THREE.Clock();
@@ -470,13 +477,14 @@ export function WatchHero({
         // Dispose materials
         disposeRefs.current.materials.forEach(m => m.dispose());
         disposeRefs.current.materials = [];
+        renderSceneRef.current = null;
 
         initializedRef.current = false;
       }
     } catch {
       // ThreeContext handles webglError state
     }
-  }, [quality, envMap, renderer, scene, registerCanvas, unregisterCanvas]);
+  }, [quality, envMap, renderer, registerCanvas, unregisterCanvas, getCanvasScene]);
 
   if (webglError) {
     return (

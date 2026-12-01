@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { loadStudioHDRI, createFallbackEnvironment } from './loaders/hdriLoader';
+import { attachWebGLContextLifecycle } from '../webglContextLifecycle';
 
 interface ThreeContextValue {
   renderer: THREE.WebGLRenderer | null;
@@ -20,6 +21,7 @@ interface ThreeContextValue {
   cancelRender: (canvas: HTMLCanvasElement) => void;
   setAnimateObjects: (canvas: HTMLCanvasElement, animateFn: () => void) => void;
   setVisibility: (canvas: HTMLCanvasElement, visible: boolean) => void;
+  getCanvasScene: (canvas: HTMLCanvasElement) => THREE.Scene | null;
 }
 
 const ThreeContext = createContext<ThreeContextValue | null>(null);
@@ -43,6 +45,7 @@ interface RegisteredCanvas {
   priority: number;
   visible: boolean;
   lastRenderTime: number;
+  detachContextLifecycle?: () => void;
 }
 
 export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderProps) {
@@ -55,22 +58,11 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
   const renderLoopRef = useRef<number | null>(null);
   const isInitialized = useRef(false);
   const frameCountRef = useRef(0);
+  const envLoadStartedRef = useRef(false);
 
   // Initialize shared renderer, scene, camera
   useEffect(() => {
     if (isInitialized.current) return;
-
-    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const isMobile = window.matchMedia?.('(max-width: 700px)').matches ?? window.innerWidth < 700;
-    const effectiveQuality = prefersReduced || isMobile ? 'low' : quality;
-
-    const qualityPresets = {
-      low: { pixelRatio: 1.0, subdivisions: 24, antialias: false, shadowMap: false, maxPixelRatio: 1.0 },
-      medium: { pixelRatio: Math.min(window.devicePixelRatio || 1, 1.4), subdivisions: 36, antialias: true, shadowMap: true, maxPixelRatio: 1.5 },
-      high: { pixelRatio: Math.min(window.devicePixelRatio || 1, 1.6), subdivisions: 48, antialias: true, shadowMap: true, maxPixelRatio: 2.0 },
-    };
-
-    const preset = qualityPresets[effectiveQuality];
 
     // Shared scene and camera (created regardless of renderer success for cleanup safety)
     const scene = new THREE.Scene();
@@ -80,70 +72,10 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
     mainSceneRef.current = scene;
     mainCameraRef.current = camera;
 
-    let newRenderer: THREE.WebGLRenderer | null = null;
-
     try {
-      newRenderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: preset.antialias,
-        powerPreference: 'high-performance',
-        preserveDrawingBuffer: false,
-      });
-
-      // Verify context was created successfully
-      const gl = typeof newRenderer.getContext === 'function' ? newRenderer.getContext() : null;
-      if (typeof newRenderer.getContext === 'function' && !gl) {
-        throw new Error('WebGL context creation failed');
-      }
-
-      newRenderer.setPixelRatio(preset.pixelRatio);
-      newRenderer.outputColorSpace = THREE.SRGBColorSpace;
-      newRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-      newRenderer.toneMappingExposure = 1.0;
-
-      if (preset.shadowMap) {
-        newRenderer.shadowMap.enabled = true;
-        newRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        newRenderer.shadowMap.autoUpdate = false; // Manual update for performance
-      }
-
-      setRenderer(newRenderer);
-      setWebglError(false);
-
-      // Load HDRI once
-      const loadEnv = async () => {
-        if (!newRenderer) return;
-        try {
-          const result = await loadStudioHDRI(newRenderer);
-          if (result.envMap) {
-            scene.environment = result.envMap;
-            scene.background = result.background ?? null;
-            setEnvMap(result.envMap);
-          } else {
-            try {
-              const fallback = createFallbackEnvironment(newRenderer);
-              scene.environment = fallback;
-              setEnvMap(fallback);
-            } catch {
-              // Direct lighting remains available when environment generation is unavailable.
-            }
-          }
-        } catch {
-          try {
-            const fallback = createFallbackEnvironment(newRenderer);
-            scene.environment = fallback;
-            setEnvMap(fallback);
-          } catch {
-            // Direct lighting remains available when the HDRI or fallback cannot be created.
-          }
-        }
-      };
-      loadEnv();
-
       // Optimized shared render loop with visibility culling
       const render = () => {
         renderLoopRef.current = requestAnimationFrame(render);
-        if (!newRenderer) return;
 
         frameCountRef.current++;
 
@@ -181,9 +113,6 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
         if (renderLoopRef.current) {
           cancelAnimationFrame(renderLoopRef.current);
         }
-        if (newRenderer) {
-          newRenderer.dispose();
-        }
         const cleanupScene = mainSceneRef.current;
         if (cleanupScene && typeof cleanupScene.traverse === 'function') {
           cleanupScene.traverse(obj => {
@@ -198,15 +127,18 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
           });
         }
         envMap?.dispose();
+        registeredCanvases.current.forEach((entry) => {
+          entry.detachContextLifecycle?.();
+          entry.renderer.dispose();
+        });
+        registeredCanvases.current.clear();
         isInitialized.current = false;
+        envLoadStartedRef.current = false;
         mainSceneRef.current = null;
         mainCameraRef.current = null;
       };
     } catch {
       setWebglError(true);
-      if (newRenderer) {
-        try { newRenderer.dispose(); } catch {}
-      }
       try {
         scene.traverse(obj => {
           if (obj instanceof THREE.Mesh) {
@@ -226,16 +158,28 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
     canvas: HTMLCanvasElement,
     options: { quality: 'low' | 'medium' | 'high'; cameraPosition?: THREE.Vector3; fov?: number; priority?: number }
   ) => {
-    if (!renderer || !mainSceneRef.current || !mainCameraRef.current) return;
+    if (!mainSceneRef.current || !mainCameraRef.current) return;
+    if (registeredCanvases.current.has(canvas)) return;
 
     const camera = mainCameraRef.current.clone();
-    const canvasRenderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: options.quality !== 'low',
-      powerPreference: 'high-performance',
-      preserveDrawingBuffer: false,
-    });
+    let canvasRenderer: THREE.WebGLRenderer;
+    try {
+      canvasRenderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: options.quality !== 'low',
+        powerPreference: 'high-performance',
+        preserveDrawingBuffer: false,
+      });
+      if (typeof canvasRenderer.getContext === 'function' && !canvasRenderer.getContext()) {
+        canvasRenderer.dispose();
+        setWebglError(true);
+        return;
+      }
+    } catch {
+      setWebglError(true);
+      return;
+    }
     const pixelRatio = options.quality === 'high'
       ? Math.min(window.devicePixelRatio || 1, 1.6)
       : options.quality === 'medium'
@@ -267,14 +211,53 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
       visible: true,
       lastRenderTime: 0,
     };
+    entry.detachContextLifecycle = attachWebGLContextLifecycle(canvas, {
+      onLost: () => {
+        entry.visible = false;
+      },
+      onRestored: () => {
+        entry.visible = true;
+      },
+    });
     canvasRenderer.setSize(Math.max(1, entry.width), Math.max(1, entry.height), false);
     registeredCanvases.current.set(canvas, entry);
+
+    if (!renderer) {
+      setRenderer(canvasRenderer);
+    }
+    if (!envLoadStartedRef.current) {
+      envLoadStartedRef.current = true;
+      const loadEnv = async () => {
+        try {
+          const result = await loadStudioHDRI(canvasRenderer);
+          const environment = result.envMap ?? createFallbackEnvironment(canvasRenderer);
+          mainSceneRef.current!.environment = environment;
+          mainSceneRef.current!.background = result.background ?? null;
+          registeredCanvases.current.forEach((registered) => {
+            registered.scene.environment = environment;
+            registered.scene.background = result.background ?? null;
+          });
+          setEnvMap(environment);
+        } catch {
+          try {
+            const fallback = createFallbackEnvironment(canvasRenderer);
+            mainSceneRef.current!.environment = fallback;
+            registeredCanvases.current.forEach((registered) => { registered.scene.environment = fallback; });
+            setEnvMap(fallback);
+          } catch {
+            setWebglError(true);
+          }
+        }
+      };
+      void loadEnv();
+    }
   };
 
   const unregisterCanvas = (canvas: HTMLCanvasElement) => {
     const entry = registeredCanvases.current.get(canvas);
     if (entry) {
       if (entry.frameId) cancelAnimationFrame(entry.frameId);
+      entry.detachContextLifecycle?.();
       entry.renderer.dispose();
       entry.scene.traverse(obj => {
         if (obj instanceof THREE.Mesh) {
@@ -330,6 +313,9 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
     }
   };
 
+  const getCanvasScene = (canvas: HTMLCanvasElement) =>
+    registeredCanvases.current.get(canvas)?.scene ?? null;
+
   const value: ThreeContextValue = {
     renderer,
     scene: mainSceneRef.current,
@@ -343,6 +329,7 @@ export function ThreeProvider({ children, quality = 'medium' }: ThreeProviderPro
     cancelRender,
     setAnimateObjects,
     setVisibility,
+    getCanvasScene,
   };
 
   return (
@@ -384,15 +371,9 @@ export function useCanvas(options: {
   useEffect(() => {
     if (!enabled) return;
     const canvas = canvasRef.current;
-    if (!canvas || !renderer) return;
+    if (!canvas) return;
 
     try {
-      const ctx = canvas.getContext('webgl2', { alpha: true }) || canvas.getContext('webgl', { alpha: true });
-      if (!ctx) {
-        setWebglError(true);
-        return;
-      }
-
       registerCanvas(canvas, { quality, cameraPosition, fov, priority });
       mountedRef.current = true;
 

@@ -6,7 +6,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { timepieceCopy } from '../data/copy';
 import { watchConfig } from '../data/watchConfig';
-import { useCanvas } from '../three/ThreeContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,19 +15,8 @@ export function Timepiece() {
   const [caseMaterial, setCaseMaterial] = useState<keyof typeof watchConfig.caseMaterials>('titanium');
   const [strapType, setStrapType] = useState<keyof typeof watchConfig.straps>('link');
   const [strapColor, setStrapColor] = useState('Titanium');
-  const [showFallback, setShowFallback] = useState(false);
 
-  const { canvasRef, webglError } = useCanvas({
-    quality: 'medium',
-    priority: 80,
-  });
 
-  // Show fallback immediately on WebGL error to prevent black screen flash
-  useEffect(() => {
-    if (webglError) {
-      setShowFallback(true);
-    }
-  }, [webglError]);
 
   // Scroll-driven pin and animation
   useEffect(() => {
@@ -111,26 +99,6 @@ export function Timepiece() {
     <section ref={timepieceRef} className="timepiece section" id="timepiece" aria-labelledby="timepiece-title">
       <div className="timepiece-pinned" ref={watchHeroRef}>
         <div className="timepiece-canvas">
-          {(showFallback || webglError) ? (
-            <div
-              className="watch-hero webgl-fallback"
-              role="img"
-              aria-label={`Kronos Timepiece — ${watchConfig.caseMaterials[caseMaterial].name} case with ${strapType} strap`}
-              style={{
-                width: '100%',
-                height: '100%',
-                background: 'radial-gradient(ellipse at 45% 42%, #D4BA7A 0%, #B8B4AF 15%, #3D3B38 35%, transparent 70%)',
-              }}
-            />
-          ) : (
-            <canvas
-              ref={canvasRef}
-              className="watch-hero"
-              role="img"
-              aria-label={`Kronos Timepiece — ${watchConfig.caseMaterials[caseMaterial].name} case with ${strapType} strap`}
-              style={{ width: '100%', height: '100%', display: 'block' }}
-            />
-          )}
           <WatchHero
             quality="medium"
             morphProgress={0}

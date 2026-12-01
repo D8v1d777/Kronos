@@ -22,7 +22,8 @@ export function KronosCrown({
 }: KronosCrownProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const { renderer, scene, envMap, registerCanvas, unregisterCanvas, setAnimateObjects, webglError: contextWebglError } = useThree();
-  const webglError = contextWebglError;
+  const [localWebglError, setLocalWebglError] = useState(false);
+  const webglError = contextWebglError || localWebglError;
   const [state, setState] = useState<'molten' | 'forming' | 'polished' | 'still'>('molten');
 
   // Refs for frequently changing values
@@ -132,7 +133,14 @@ export function KronosCrown({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !renderer || !scene || !envMap || initializedRef.current) return;
+    if (!canvas || initializedRef.current) return;
+
+    const ctx = canvas.getContext('webgl2', { alpha: true }) || canvas.getContext('webgl', { alpha: true });
+    if (!ctx) {
+      setLocalWebglError(true);
+      return;
+    }
+    if (!renderer || !scene || !envMap) return;
 
     const mount = canvas.parentElement;
     if (!mount) return;
@@ -140,9 +148,6 @@ export function KronosCrown({
     if (webglError) return;
 
     try {
-      const ctx = canvas.getContext('webgl2', { alpha: true }) || canvas.getContext('webgl', { alpha: true });
-      if (!ctx) return;
-
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const small = window.matchMedia('(max-width: 700px)').matches;
 
