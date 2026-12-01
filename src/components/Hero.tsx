@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
 import { WatchHero } from '../three/WatchHero';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { heroCopy } from '../data/copy';
-import { useThree } from '../three/ThreeContext';
+import { useCanvas } from '../three/ThreeContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,7 +18,12 @@ export function Hero({ className = '' }: HeroProps) {
   const [morphProgress, setMorphProgress] = useState(0);
   const [showFallback, setShowFallback] = useState(false);
 
-  const { webglError } = useThree();
+  const { canvasRef, webglError } = useCanvas({
+    quality: 'high',
+    cameraPosition: new THREE.Vector3(0, 0, 6.5),
+    fov: 35,
+    priority: 100,
+  });
 
   // Show fallback immediately on WebGL error to prevent black screen flash
   useEffect(() => {
@@ -170,14 +176,21 @@ export function Hero({ className = '' }: HeroProps) {
                 aria-label="Kronos luxury smartwatch — titanium case with link bracelet, scroll to explore"
               />
             ) : (
-              <WatchHero
-                quality="high"
-                morphProgress={morphProgress}
-                materialKey="titanium"
-                strapType="link"
+              <canvas
+                ref={canvasRef}
+                className="watch-hero"
+                role="img"
                 aria-label="Kronos luxury smartwatch — titanium case with link bracelet, scroll to explore"
+                style={{ width: '100%', height: '100%', display: 'block' }}
               />
             )}
+            <WatchHero
+              quality="high"
+              morphProgress={morphProgress}
+              materialKey="titanium"
+              strapType="link"
+              aria-label="Kronos luxury smartwatch — titanium case with link bracelet, scroll to explore"
+            />
           </div>
           <div className="hero-object-label" ref={labelRef}>
             FIG. 001 — TITANIUM CASE, LINK BRACELET
