@@ -153,6 +153,7 @@ export function Hero({ className = '' }: HeroProps) {
         <div className="hero-canvas-wrap" ref={canvasWrapRef}>
           <div className="hero-canvas">
             <WatchHero
+              primary
               quality="high"
               morphProgress={morphProgress}
               materialKey="titanium"

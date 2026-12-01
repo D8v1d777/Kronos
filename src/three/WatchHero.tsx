@@ -15,6 +15,8 @@ interface WatchHeroProps {
   className?: string;
   'aria-label'?: string;
   quality?: 'low' | 'medium' | 'high';
+  /** Keep the main hero watch active when constrained devices fall back elsewhere. */
+  primary?: boolean;
   /** Scroll progress 0-1 for morphing through states */
   morphProgress?: number;
   /** Current material key */
@@ -27,10 +29,25 @@ export function WatchHero({
   className = '',
   'aria-label': ariaLabel = 'Kronos luxury smartwatch - titanium case with link bracelet',
   quality = 'high',
+  primary = false,
   morphProgress = 0,
   materialKey = 'titanium',
   strapType = 'link',
 }: WatchHeroProps) {
+  const constrainedDevice = (() => {
+    if (typeof navigator === 'undefined' || typeof window === 'undefined') return false;
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    const mobile = window.matchMedia('(max-width: 700px)').matches || navigator.maxTouchPoints > 0;
+    const memory = nav.deviceMemory;
+    const cores = navigator.hardwareConcurrency;
+    return mobile && (
+      (typeof memory === 'number' && memory <= 2) ||
+      (typeof cores === 'number' && cores <= 2) ||
+      (typeof memory === 'number' && memory <= 4 && typeof cores === 'number' && cores <= 4)
+    );
+  })();
+  const effectiveQuality = constrainedDevice ? 'low' : quality;
+  const useFallback = constrainedDevice && !primary;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const { renderer, envMap, registerCanvas, unregisterCanvas, setAnimateObjects, getCanvasScene, webglError: contextWebglError } = useThree();
   const [localWebglError, setLocalWebglError] = useState(false);
@@ -81,7 +98,7 @@ export function WatchHero({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || initializedRef.current) return;
+    if (useFallback || !canvas || initializedRef.current) return;
 
     const context = canvas.getContext('webgl2', { alpha: true }) || canvas.getContext('webgl', { alpha: true });
     if (!context) {
@@ -92,7 +109,7 @@ export function WatchHero({
     if (!mount) return;
 
     // Register before creating resources so every object is owned by this canvas scene.
-    registerCanvas(canvas, { quality, priority: 100 });
+    registerCanvas(canvas, { quality: effectiveQuality, priority: primary ? 100 : 50 });
     const renderScene = getCanvasScene(canvas);
     if (!renderScene) return;
     renderSceneRef.current = renderScene;
@@ -109,7 +126,7 @@ export function WatchHero({
         medium: { subdivisions: 24 },
         high: { subdivisions: 32 },
       };
-      const preset = small ? qualityPresets.low : qualityPresets[quality];
+      const preset = small || constrainedDevice ? qualityPresets.low : qualityPresets[effectiveQuality];
 
       // Create materials
       const materialPreset = caseMaterials[materialKeyRef.current];
@@ -175,7 +192,7 @@ export function WatchHero({
 
       // Strap geometry - reduced link count
       if (strapTypeRef.current === 'link') {
-        const linkParams = { ...defaultStrapParams.link, linkCount: quality === 'high' ? 8 : 6 }; // Reduced from 12/8
+        const linkParams = { ...defaultStrapParams.link, linkCount: effectiveQuality === 'high' ? 8 : 6 }; // Reduced from 12/8
         const strapData = createLinkStrapGeometry(linkParams);
         const baseLinkGeo = (strapData as any).baseGeometry;
         const positions = (strapData as any).positions;
@@ -484,9 +501,9 @@ export function WatchHero({
     } catch {
       // ThreeContext handles webglError state
     }
-  }, [quality, envMap, renderer, registerCanvas, unregisterCanvas, getCanvasScene]);
+  }, [useFallback, effectiveQuality, primary, constrainedDevice, envMap, renderer, registerCanvas, unregisterCanvas, getCanvasScene]);
 
-  if (webglError) {
+  if (webglError || useFallback) {
     return (
       <div
         className={`watch-hero webgl-fallback ${className}`}
