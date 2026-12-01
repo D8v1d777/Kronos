@@ -89,8 +89,8 @@ function ChromeScene() {
       return;
     }
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const small = window.matchMedia("(max-width: 700px)").matches;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const small = window.matchMedia?.("(max-width: 700px)").matches ?? window.innerWidth < 700;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.35 : 1.8));
     renderer.setSize(mount.clientWidth, mount.clientHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -98,7 +98,13 @@ function ChromeScene() {
     renderer.toneMappingExposure = 1.22;
     mount.appendChild(renderer.domElement);
 
-    const envMap = createEnvironment(renderer);
+    let envMap: THREE.Texture | null = null;
+    try {
+      envMap = createEnvironment(renderer);
+    } catch {
+      // Some browsers expose WebGL but lack the extensions needed by PMREM.
+      // Keep the scene usable with its base material instead of aborting the app.
+    }
     scene.environment = envMap;
 
     const geometry = new THREE.SphereGeometry(1.42, small ? 72 : 112, small ? 56 : 88);
@@ -202,14 +208,19 @@ function ChromeScene() {
       }
     });
 
-    const observer = new ResizeObserver(resize);
-    observer.observe(mount);
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
+    if (observer) {
+      observer.observe(mount);
+    } else {
+      window.addEventListener("resize", resize);
+    }
     render();
 
     return () => {
       cancelAnimationFrame(frame);
       detachContextLifecycle();
-      observer.disconnect();
+      observer?.disconnect();
+      if (!observer) window.removeEventListener("resize", resize);
       mount.removeEventListener("pointermove", onPointer);
       mount.removeEventListener("pointerleave", onLeave);
       geometry.dispose();
