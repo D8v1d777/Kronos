@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
+import { attachWebGLContextLifecycle } from "./webglContextLifecycle";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -146,8 +147,10 @@ function ChromeScene() {
     mount.addEventListener("pointerleave", onLeave);
 
     let frame = 0;
+    let contextLost = false;
     const clock = new THREE.Clock();
     const render = () => {
+      if (contextLost) return;
       frame = requestAnimationFrame(render);
       const t = clock.getElapsedTime();
       pointer.x += (pointer.tx - pointer.x) * 0.035;
@@ -174,8 +177,6 @@ function ChromeScene() {
       innerRing.rotation.y = 0.9 - t * (reduced ? 0.01 : 0.035);
       renderer.render(scene, camera);
     };
-    render();
-
     const resize = () => {
       const width = mount.clientWidth;
       const height = mount.clientHeight;
@@ -185,11 +186,29 @@ function ChromeScene() {
       renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.35 : 1.8));
     };
+    const detachContextLifecycle = attachWebGLContextLifecycle(renderer.domElement, {
+      onLost: () => {
+        contextLost = true;
+        cancelAnimationFrame(frame);
+        renderer.domElement.style.visibility = "hidden";
+        mount.classList.add("webgl-unavailable");
+      },
+      onRestored: () => {
+        contextLost = false;
+        mount.classList.remove("webgl-unavailable");
+        renderer.domElement.style.visibility = "visible";
+        resize();
+        render();
+      }
+    });
+
     const observer = new ResizeObserver(resize);
     observer.observe(mount);
+    render();
 
     return () => {
       cancelAnimationFrame(frame);
+      detachContextLifecycle();
       observer.disconnect();
       mount.removeEventListener("pointermove", onPointer);
       mount.removeEventListener("pointerleave", onLeave);
@@ -201,6 +220,7 @@ function ChromeScene() {
       (innerRing.material as THREE.Material).dispose();
       envMap?.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
       if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
     };
   }, []);
