@@ -1,5 +1,5 @@
 // src/lib/designTokens.ts (aggregate exports)
-import { colorTokens } from './colorSystem';
+import { colorTokens, generateCSSVariables as generateColorCSSVariables } from './colorSystem';
 import { typographyTokens } from './typography';
 
 export { colorTokens };
@@ -58,9 +58,10 @@ export type BreakpointTokens = typeof breakpointTokens;
 export function generateCSSVariables(): string {
   const vars: string[] = [':root {'];
 
-  // Colors
-  Object.entries(flattenObject(colorTokens)).forEach(([key, value]) => {
-    vars.push(`  --color-${kebabCase(key)}: ${value};`);
+  // Colors - use the new color system generator
+  const colorVars = generateColorCSSVariables();
+  Object.entries(colorVars).forEach(([key, value]) => {
+    vars.push(`  ${key}: ${value};`);
   });
 
   // Spacing
@@ -97,19 +98,6 @@ export function generateCSSVariables(): string {
 
   vars.push('}');
   return vars.join('\n');
-}
-
-function flattenObject(obj: any, prefix = ''): Record<string, string> {
-  const result: Record<string, string> = {};
-  for (const [key, value] of Object.entries(obj)) {
-    const newKey = prefix ? `${prefix}-${key}` : key;
-    if (value && typeof value === 'object' && !Array.isArray(value)) {
-      Object.assign(result, flattenObject(value, newKey));
-    } else {
-      result[newKey] = String(value);
-    }
-  }
-  return result;
 }
 
 function kebabCase(str: string): string {

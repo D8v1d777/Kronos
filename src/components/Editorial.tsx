@@ -1,3 +1,6 @@
+import { renderHtml } from '../lib/renderHtml';
+import { lifestyleCopy } from '../data/copy';
+
 export function Editorial() {
   return (
     <section className="editorial" id="editorial" aria-labelledby="editorial-title">
@@ -11,7 +14,7 @@ export function Editorial() {
       <div className="editorial-overlay reveal">
         <span className="editorial-tag">Editorial</span>
         <h2 className="editorial-title" id="editorial-title">
-          THE MOMENT<br /><em>BETWEEN SECONDS.</em>
+          {renderHtml(lifestyleCopy.title)}
         </h2>
         <p className="editorial-caption">
           In the quiet of a dark studio, the crown catches a single shaft of light.

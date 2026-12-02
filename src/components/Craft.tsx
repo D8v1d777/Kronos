@@ -3,7 +3,7 @@ import { FeatureCard } from './ui/Card';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { craftCopy } from '../data/copy';
-import { watchConfig } from '../data/watchConfig';
+import { craftSteps } from '../data/watchMaterials';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,11 +90,11 @@ export function Craft() {
             </h2>
           </div>
           <div className="craft-steps">
-            {watchConfig.craftSteps.map((step, i) => (
+            {craftSteps.map((step, i) => (
               <FeatureCard
                 key={step.step}
                 ref={el => { stepRefs.current[i] = el; }}
-                number={step.step}
+                number={String(step.step)}
                 title={step.title}
                 description={step.desc}
                 className="craft-step reveal"

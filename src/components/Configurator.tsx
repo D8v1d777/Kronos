@@ -6,7 +6,7 @@ import { Button } from './ui/Button';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { configuratorCopy } from '../data/copy';
-import { watchConfig } from '../data/watchConfig';
+import { caseMaterials, strapTypes, specs, pricing } from '../data/watchMaterials';
 import { useCanvas } from '../three/ThreeContext';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,8 +22,8 @@ export function Configurator() {
   const watchHeroRef = useRef<HTMLDivElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
 
-  const [caseMaterial, setCaseMaterial] = useState<keyof typeof watchConfig.caseMaterials>('titanium');
-  const [strapType, setStrapType] = useState<keyof typeof watchConfig.straps>('link');
+  const [caseMaterial, setCaseMaterial] = useState<keyof typeof caseMaterials>('titanium');
+  const [strapType, setStrapType] = useState<'link' | 'leather' | 'rubber' | 'nato'>('link');
   const [strapColor, setStrapColor] = useState('Titanium');
   const [showFallback, setShowFallback] = useState(false);
 
@@ -81,16 +81,23 @@ export function Configurator() {
     return () => ctx.revert();
   }, []);
 
-  const handleCaseChange = (value: keyof typeof watchConfig.caseMaterials) => {
+  const handleCaseChange = (value: keyof typeof caseMaterials) => {
     setCaseMaterial(value);
   };
 
-  const handleStrapTypeChange = (value: keyof typeof watchConfig.straps) => {
+  const handleStrapTypeChange = (value: 'link' | 'leather' | 'rubber' | 'nato') => {
     setStrapType(value);
-    const strap = watchConfig.straps[value];
-    if ('colors' in strap && Array.isArray(strap.colors)) setStrapColor(strap.colors[0]);
-    else if ('patterns' in strap && Array.isArray(strap.patterns)) setStrapColor(strap.patterns[0]);
-    else setStrapColor(Object.keys(strap)[0]);
+    const strapTypeConfig = strapTypes.find(s => s.key === value);
+    if (strapTypeConfig && strapTypeConfig.options.length > 0) {
+      const firstOption = strapTypeConfig.options[0];
+      if (firstOption.colors && firstOption.colors.length > 0) {
+        setStrapColor(firstOption.colors[0]);
+      } else if (firstOption.patterns && firstOption.patterns.length > 0) {
+        setStrapColor(firstOption.patterns[0]);
+      } else {
+        setStrapColor(firstOption.label);
+      }
+    }
   };
 
   const handleStrapColorChange = (value: string) => {
@@ -98,12 +105,12 @@ export function Configurator() {
   };
 
   // Calculate price
-  const basePrice = watchConfig.pricing.base;
-  const casePrice = watchConfig.caseMaterials[caseMaterial].price;
+  const basePrice = pricing.base;
+  const casePrice = pricing.caseMaterials[caseMaterial];
   const totalPrice = basePrice + casePrice;
 
   const configSummary: ConfigSummaryItem[] = [
-    { label: 'CASE', value: watchConfig.caseMaterials[caseMaterial].name, price: casePrice },
+    { label: 'CASE', value: caseMaterials[caseMaterial].name, price: casePrice },
     { label: 'STRAP', value: `${strapType.charAt(0).toUpperCase() + strapType.slice(1)} — ${strapColor}`, price: 0 },
     { label: 'BASE PRICE', value: `$${basePrice.toLocaleString()}`, price: basePrice },
     { label: 'TOTAL', value: `$${totalPrice.toLocaleString()}`, price: totalPrice },
@@ -117,7 +124,7 @@ export function Configurator() {
             <div
               className="watch-hero webgl-fallback"
               role="img"
-              aria-label={`Kronos Timepiece configurator — ${watchConfig.caseMaterials[caseMaterial].name} case with ${strapType} strap in ${strapColor}`}
+              aria-label={`Kronos Timepiece configurator — ${caseMaterials[caseMaterial].name} case with ${strapType} strap in ${strapColor}`}
               style={{
                 width: '100%',
                 height: '100%',
@@ -129,7 +136,7 @@ export function Configurator() {
               ref={canvasRef}
               className="watch-hero"
               role="img"
-              aria-label={`Kronos Timepiece configurator — ${watchConfig.caseMaterials[caseMaterial].name} case with ${strapType} strap in ${strapColor}`}
+              aria-label={`Kronos Timepiece configurator — ${caseMaterials[caseMaterial].name} case with ${strapType} strap in ${strapColor}`}
               style={{ width: '100%', height: '100%', display: 'block' }}
             />
           )}
@@ -138,7 +145,7 @@ export function Configurator() {
             morphProgress={0}
             materialKey={caseMaterial}
             strapType={strapType}
-            aria-label={`Kronos Timepiece configurator — ${watchConfig.caseMaterials[caseMaterial].name} case with ${strapType} strap in ${strapColor}`}
+            aria-label={`Kronos Timepiece configurator — ${caseMaterials[caseMaterial].name} case with ${strapType} strap in ${strapColor}`}
           />
         </div>
       </div>
@@ -180,10 +187,10 @@ export function Configurator() {
               <div className="summary-specs">
                 <h4 className="summary-specs-title">SPECIFICATIONS</h4>
                 <div className="summary-specs-grid">
-                  <SpecCard title="CASE" value={`${watchConfig.specs.case.diameter}MM ${watchConfig.specs.case.waterResistance}`} />
-                  <SpecCard title="MOVEMENT" value={`${watchConfig.specs.movement.type} — ${watchConfig.specs.movement.powerReserve}`} />
-                  <SpecCard title="CRYSTAL" value={watchConfig.specs.crystal} />
-                  <SpecCard title="SENSORS" value={`${watchConfig.specs.sensors.length} HEALTH METRICS`} />
+                  <SpecCard title="CASE" value={`${specs.case.diameter}MM ${specs.case.waterResistance}`} />
+                  <SpecCard title="MOVEMENT" value={`${specs.movement.type} — ${specs.movement.powerReserve}`} />
+                  <SpecCard title="CRYSTAL" value={specs.crystal} />
+                  <SpecCard title="SENSORS" value={`${specs.sensors.length} HEALTH METRICS`} />
                 </div>
               </div>
               <Button

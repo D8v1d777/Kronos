@@ -1,40 +1,48 @@
-import { KronosCrown } from '../three/KronosCrown';
+import { useRef, useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CollectionGrid } from './CollectionGrid';
+import { renderHtml } from '../lib/renderHtml';
+import { lifestyleCopy } from '../data/copy';
 
-const pieces = [
-  { name: 'AURUM CROWN', category: 'Watch Crown', material: 'Sterling Silver 925 / Rhodium Plated', state: 'polished' },
-  { name: 'MERIDIAN RING', category: 'Signet Ring', material: 'Argentium Silver 940', state: 'forming' },
-  { name: 'ZENITH PENDANT', category: 'Pendant', material: 'Fine Silver 999 / Oxidized', state: 'still' },
-  { name: 'HORIZON CUFF', category: 'Cuff Bracelet', material: 'Sterling Silver 925 / Brushed', state: 'molten' },
-  { name: 'EQUINOX STUD', category: 'Earring Pair', material: 'Argentium Silver 940 / Mirror', state: 'polished' },
-  { name: 'SOLSTICE CHAIN', category: 'Necklace', material: 'Sterling Silver 925 / Hand-Linked', state: 'forming' },
-];
+gsap.registerPlugin(ScrollTrigger);
 
 export function Collection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.section-index', {
+        y: 30, opacity: 0, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger: section, start: 'top 85%', once: true }
+      });
+      gsap.from('.collection-header', {
+        y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', delay: 0.1,
+        scrollTrigger: { trigger: section, start: 'top 85%', once: true }
+      });
+      gsap.from('.collection-piece', {
+        y: 50, opacity: 0, duration: 1.0, ease: 'power3.out', stagger: 0.08,
+        scrollTrigger: { trigger: section, start: 'top 80%', once: true }
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="collection section" id="collection" aria-labelledby="collection-title">
-      <div className="collection-header">
-        <div className="section-index">02 / COLLECTION</div>
-        <h2 className="collection-title" id="collection-title">
-          PIECES THAT<br /><em>CATCH THE LIGHT.</em>
-        </h2>
-      </div>
-      <div className="collection-grid">
-        {pieces.map((piece, idx) => (
-          <article key={piece.name} className="collection-piece reveal" style={{ transitionDelay: `${idx * 80}ms` }}>
-            <div className="hero-canvas">
-              <KronosCrown
-                quality="low"
-                morphProgress={['molten','forming','polished','still'].indexOf(piece.state) / 3}
-                currentHour={new Date().getHours()}
-              />
-            </div>
-            <div className="piece-info">
-              <h3 className="piece-name">{piece.name}</h3>
-              <p className="piece-category">{piece.category}</p>
-              <p className="piece-material">{piece.material}</p>
-            </div>
-          </article>
-        ))}
+    <section className="collection section-pad" id="collection" ref={sectionRef} aria-labelledby="collection-title">
+      <div className="section-index reveal"><span>02 / THE COLLECTION</span><span>SIX EXPRESSIONS OF ONE PHILOSOPHY</span></div>
+      <header className="collection-header reveal">
+        <h2 id="collection-title">{renderHtml(lifestyleCopy.title)}</h2>
+        <p>Each reference is a complete realization of the Kronos philosophy. Choose the expression that resonates.</p>
+      </header>
+      <CollectionGrid />
+      <div className="collection-footnote">
+        <span>SIX REFERENCES / ONE MANUFACTURE</span>
+        <span>CONFIGURE YOURS <b>↘</b></span>
       </div>
     </section>
   );

@@ -11,14 +11,14 @@ describe('Design Tokens', () => {
     expect(colorTokens.text.secondary).toBeDefined();
     expect(colorTokens.text.muted).toBeDefined();
     expect(colorTokens.accent.gold).toBeDefined();
-    expect(colorTokens.accent.platinum).toBeDefined();
-    expect(colorTokens.accent.burgundy).toBeDefined();
-    expect(colorTokens.accent.emerald).toBeDefined();
+    expect(colorTokens.metal.platinum).toBeDefined();
+    expect(colorTokens.accent.red).toBeDefined();
+    expect(colorTokens.accent.green).toBeDefined();
     expect(colorTokens.border.subtle).toBeDefined();
     expect(colorTokens.border.strong).toBeDefined();
     expect(colorTokens.shadow.ambient).toBeDefined();
     expect(colorTokens.shadow.elevated).toBeDefined();
-    expect(colorTokens.metallic.highlight).toBeDefined();
+    expect(colorTokens.gradient.gold).toBeDefined();
   });
 
   it('exports typography scale with editorial display and body', () => {

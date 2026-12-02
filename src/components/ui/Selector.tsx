@@ -1,4 +1,4 @@
-import { watchConfig } from '../../data/watchConfig';
+import { caseMaterials, strapTypes } from '../../data/watchMaterials';
 
 interface SelectorOption {
   value: string;
@@ -70,13 +70,7 @@ export function Select({ label, options, value, onChange, className = '', disabl
   );
 }
 
-// Strap config types
-type StrapWithColors = { colors: string[] };
-type StrapWithPatterns = { patterns: string[] };
-type StrapWithKeys = Record<string, unknown>;
-type StrapConfig = StrapWithColors | StrapWithPatterns | StrapWithKeys;
-
-// Material selector using watchConfig
+// Material selector using watchMaterials
 export function MaterialSelector({
   caseMaterial,
   onCaseMaterialChange,
@@ -85,28 +79,30 @@ export function MaterialSelector({
   strapColor,
   onStrapColorChange,
 }: {
-  caseMaterial: keyof typeof watchConfig.caseMaterials;
-  onCaseMaterialChange: (v: keyof typeof watchConfig.caseMaterials) => void;
-  strapType: keyof typeof watchConfig.straps;
-  onStrapTypeChange: (v: keyof typeof watchConfig.straps) => void;
+  caseMaterial: keyof typeof caseMaterials;
+  onCaseMaterialChange: (v: keyof typeof caseMaterials) => void;
+  strapType: 'link' | 'leather' | 'rubber' | 'nato';
+  onStrapTypeChange: (v: 'link' | 'leather' | 'rubber' | 'nato') => void;
   strapColor: string;
   onStrapColorChange: (v: string) => void;
 }) {
-  const caseOptions = Object.entries(watchConfig.caseMaterials).map(([key, mat]) => ({
+  const caseOptions = Object.entries(caseMaterials).map(([key, mat]) => ({
     value: key,
     label: `${mat.name} ${mat.price > 0 ? `(+$${mat.price.toLocaleString()})` : '(Standard)'}`,
   }));
 
-  const strapTypeOptions = Object.keys(watchConfig.straps).map(key => ({
-    value: key,
-    label: key.charAt(0).toUpperCase() + key.slice(1),
+  const strapTypeOptions = strapTypes.map(st => ({
+    value: st.key,
+    label: st.name,
   }));
 
-  const getStrapColors = (type: keyof typeof watchConfig.straps): string[] => {
-    const strap = watchConfig.straps[type] as StrapConfig;
-    if ('colors' in strap && Array.isArray(strap.colors)) return strap.colors;
-    if ('patterns' in strap && Array.isArray(strap.patterns)) return strap.patterns;
-    return Object.keys(strap);
+  const getStrapColors = (type: 'link' | 'leather' | 'rubber' | 'nato'): string[] => {
+    const strapTypeConfig = strapTypes.find(s => s.key === type);
+    if (!strapTypeConfig) return [];
+    const firstOption = strapTypeConfig.options[0];
+    if (firstOption.colors && firstOption.colors.length > 0) return firstOption.colors;
+    if (firstOption.patterns && firstOption.patterns.length > 0) return firstOption.patterns;
+    return strapTypeConfig.options.map(o => o.label);
   };
 
   const strapColorOptions = getStrapColors(strapType).map((c: string) => ({ value: c, label: c }));

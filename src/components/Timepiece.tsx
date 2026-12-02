@@ -5,7 +5,7 @@ import { SpecCard } from './ui/Card';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { timepieceCopy } from '../data/copy';
-import { watchConfig } from '../data/watchConfig';
+import { caseMaterials, strapTypes, specs } from '../data/watchMaterials';
 import { useCanvas } from '../three/ThreeContext';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,8 +13,8 @@ gsap.registerPlugin(ScrollTrigger);
 export function Timepiece() {
   const timepieceRef = useRef<HTMLDivElement>(null);
   const watchHeroRef = useRef<HTMLDivElement>(null);
-  const [caseMaterial, setCaseMaterial] = useState<keyof typeof watchConfig.caseMaterials>('titanium');
-  const [strapType, setStrapType] = useState<keyof typeof watchConfig.straps>('link');
+  const [caseMaterial, setCaseMaterial] = useState<keyof typeof caseMaterials>('titanium');
+  const [strapType, setStrapType] = useState<'link' | 'leather' | 'rubber' | 'nato'>('link');
   const [strapColor, setStrapColor] = useState('Titanium');
   const [showFallback, setShowFallback] = useState(false);
 
@@ -79,32 +79,39 @@ export function Timepiece() {
     return () => ctx.revert();
   }, []);
 
-  const handleCaseChange = (value: keyof typeof watchConfig.caseMaterials) => {
+  const handleCaseChange = (value: keyof typeof caseMaterials) => {
     setCaseMaterial(value);
   };
 
-  const handleStrapTypeChange = (value: keyof typeof watchConfig.straps) => {
+  const handleStrapTypeChange = (value: 'link' | 'leather' | 'rubber' | 'nato') => {
     setStrapType(value);
     // Reset strap color to first option
-    const strap = watchConfig.straps[value];
-    if ('colors' in strap && Array.isArray(strap.colors)) setStrapColor(strap.colors[0]);
-    else if ('patterns' in strap && Array.isArray(strap.patterns)) setStrapColor(strap.patterns[0]);
-    else setStrapColor(Object.keys(strap)[0]);
+    const strapTypeConfig = strapTypes.find(s => s.key === value);
+    if (strapTypeConfig && strapTypeConfig.options.length > 0) {
+      const firstOption = strapTypeConfig.options[0];
+      if (firstOption.colors && firstOption.colors.length > 0) {
+        setStrapColor(firstOption.colors[0]);
+      } else if (firstOption.patterns && firstOption.patterns.length > 0) {
+        setStrapColor(firstOption.patterns[0]);
+      } else {
+        setStrapColor(firstOption.label);
+      }
+    }
   };
 
   const handleStrapColorChange = (value: string) => {
     setStrapColor(value);
   };
 
-  const specs = [
-    { title: 'CASE DIAMETER', value: `${watchConfig.specs.case.diameter}MM`, description: 'Grade 5 titanium' },
-    { title: 'THICKNESS', value: `${watchConfig.specs.case.thickness}MM`, description: 'Ultra-thin profile' },
-    { title: 'WATER RESISTANCE', value: watchConfig.specs.case.waterResistance, description: 'ISO 22810 certified' },
-    { title: 'MOVEMENT', value: watchConfig.specs.movement.type, description: `${watchConfig.specs.movement.powerReserve} power reserve` },
-    { title: 'ACCURACY', value: watchConfig.specs.movement.accuracy, description: 'COSC-grade regulation' },
-    { title: 'CRYSTAL', value: 'SAPPHIRE', description: 'Double AR coating' },
-    { title: 'LUME', value: 'C3 / BGW9', description: 'Super-LumiNova' },
-    { title: 'SENSORS', value: `${watchConfig.specs.sensors.length} HEALTH`, description: watchConfig.specs.sensors.join(', ') },
+  const specItems = [
+    { title: 'CASE DIAMETER', value: `${specs.case.diameter}MM`, description: specs.case.material },
+    { title: 'THICKNESS', value: `${specs.case.thickness}MM`, description: 'Ultra-thin profile' },
+    { title: 'WATER RESISTANCE', value: specs.case.waterResistance, description: 'ISO 22810 certified' },
+    { title: 'MOVEMENT', value: specs.movement.type, description: `${specs.movement.powerReserve} power reserve` },
+    { title: 'ACCURACY', value: specs.movement.accuracy, description: 'COSC-grade regulation' },
+    { title: 'CRYSTAL', value: specs.crystal, description: 'Double AR coating' },
+    { title: 'LUME', value: specs.lume, description: 'Super-LumiNova' },
+    { title: 'SENSORS', value: `${specs.sensors.length} HEALTH`, description: specs.sensors.join(', ') },
   ];
 
   return (
@@ -115,7 +122,7 @@ export function Timepiece() {
             <div
               className="watch-hero webgl-fallback"
               role="img"
-              aria-label={`Kronos Timepiece — ${watchConfig.caseMaterials[caseMaterial].name} case with ${strapType} strap`}
+              aria-label={`Kronos Timepiece — ${caseMaterials[caseMaterial].name} case with ${strapType} strap`}
               style={{
                 width: '100%',
                 height: '100%',
@@ -127,7 +134,7 @@ export function Timepiece() {
               ref={canvasRef}
               className="watch-hero"
               role="img"
-              aria-label={`Kronos Timepiece — ${watchConfig.caseMaterials[caseMaterial].name} case with ${strapType} strap`}
+              aria-label={`Kronos Timepiece — ${caseMaterials[caseMaterial].name} case with ${strapType} strap`}
               style={{ width: '100%', height: '100%', display: 'block' }}
             />
           )}
@@ -136,7 +143,7 @@ export function Timepiece() {
             morphProgress={0}
             materialKey={caseMaterial}
             strapType={strapType}
-            aria-label={`Kronos Timepiece — ${watchConfig.caseMaterials[caseMaterial].name} case with ${strapType} strap`}
+            aria-label={`Kronos Timepiece — ${caseMaterials[caseMaterial].name} case with ${strapType} strap`}
           />
         </div>
       </div>
@@ -162,7 +169,7 @@ export function Timepiece() {
         </div>
         <div className="timepiece-copy-block timepiece-specs" data-reveal>
           <div className="spec-grid">
-            {specs.map((spec, i) => (
+            {specItems.map((spec, i) => (
               <SpecCard key={spec.title} title={spec.title} value={spec.value} description={spec.description} className="reveal" style={{ transitionDelay: `${i * 50}ms` }} />
             ))}
           </div>

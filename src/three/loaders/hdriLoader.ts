@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
+import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 
 export interface HDRILoadResult {
   envMap: THREE.Texture | null;
@@ -36,7 +36,7 @@ export async function loadHDRI(
   }
 
   return new Promise((resolve) => {
-    const loader = new RGBELoader();
+    const loader = new HDRLoader();
     loader.setDataType(THREE.FloatType);
 
     loader.load(
@@ -80,6 +80,9 @@ export function createFallbackEnvironment(renderer: THREE.WebGLRenderer): THREE.
   // Create a simple gradient environment as fallback
   const pmrem = new THREE.PMREMGenerator(renderer);
 
+  // Simple lerp helper
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
   // Create a simple data texture with gradient
   const size = 256;
   const data = new Float32Array(size * size * 3);
@@ -91,8 +94,8 @@ export function createFallbackEnvironment(renderer: THREE.WebGLRenderer): THREE.
       const h = x / size;
 
       // Studio-like gradient: bright top, dark bottom, subtle color variation
-      const brightness = THREE.MathUtils.lerp(0.2, 1.0, 1.0 - v);
-      const warmth = THREE.MathUtils.lerp(0.95, 1.05, h);
+      const brightness = lerp(0.2, 1.0, 1.0 - v);
+      const warmth = lerp(0.95, 1.05, h);
 
       data[i] = brightness * warmth;       // R
       data[i + 1] = brightness * 0.98;     // G

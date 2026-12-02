@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { KronosCrown } from '../three/KronosCrown';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { renderHtml } from '../lib/renderHtml';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,14 +55,14 @@ export function Manifesto() {
       <div className="manifesto-header">
         <div className="section-index">01 / MANIFESTO</div>
         <h2 className="manifesto-title" id="manifesto-title">
-          TIME IS NOT<br /><em>MEASURED.</em><br />IT IS <em>POURED.</em>
+          {renderHtml('TIME IS NOT<br /><em>MEASURED.</em><br />IT IS <em>POURED.</em>')}
         </h2>
       </div>
       <div className="manifesto-content">
         <div className="manifesto-text reveal">
           <p className="lead">Silver remembers every hand that shaped it.</p>
           <p>Each piece begins as molten possibility — chaotic, luminous, alive. Through fire and force, it finds form. Through polish and patience, it finds stillness. The crown you see morphs through these states as you scroll: molten chaos, forming intention, polished perfection, eternal stillness.</p>
-          <p>This is not jewelry that marks time. This is jewelry that <em>is</em> time — captured, crystallized, worn.</p>
+          <p>{renderHtml('This is not jewelry that marks time. This is jewelry that <em>is</em> time — captured, crystallized, worn.')}</p>
         </div>
         <div className="manifesto-morph" ref={morphRef}>
           <div className="hero-canvas">
